@@ -122,6 +122,12 @@ def test_home_heeft_vier_leergangen_en_ervaringen(gebouwd):
     assert "laten bouwen" not in h and h.count("<section") == 5
 
 
+def test_leergang_duurt_drie_dagen(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    assert h.count("6 modules van één dagdeel, samen 3 dagen.") == 4
+    assert "kiest zelf" not in h and "van één dag." not in h  # zelf kiezen staat voorlopig niet op de site
+
+
 def test_home_toont_bewijs_en_voorlopig_geen_losse_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     bewijs = h.split('<section id="ervaringen"')[1].split("</section>")[0]

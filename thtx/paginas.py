@@ -119,7 +119,7 @@ def _leergang(c: dict, t: dict) -> str:
     status = "" if t["leergangen_vast"] else f'<p class="stil">{e(t["leergang_status"])}</p>'
     return f'''<section id="{c["id"]}" class="leergang" aria-labelledby="k-{c["id"]}"><div class="breed">
 <div class="vraag"><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt="" loading="lazy"><h2 id="k-{c["id"]}">{e(c["vraag"])}</h2></div>
-<div><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dag. Je kiest zelf wanneer je ze volgt.</dd></dl>{status}</div>
+<div><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dagdeel, samen {len(c["modules"]) // 2} dagen.</dd></dl>{status}</div>
 <ol>{dagen}</ol></div></section>
 '''
 
