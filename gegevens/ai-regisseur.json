@@ -22,7 +22,7 @@
   "startdata": [],
   "extras": [
     {"id": "gesprek", "naam": "Gesprek vooraf", "duur": "30 minuten", "klaar": false},
-    {"id": "gemini", "naam": "Google Gemini", "duur": "Tot en met het terugkomuur", "klaar": false},
+    {"id": "gemini", "naam": "Google Gemini", "duur": "Voor de duur van de leergang", "klaar": false},
     {"id": "playbook", "naam": "Online playbook", "duur": "Een jaar, met updates", "klaar": false},
     {"id": "terugkomuur", "naam": "Terugkomuur", "duur": "Online, 90 dagen na dag 3", "klaar": false}
   ],
