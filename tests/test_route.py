@@ -47,7 +47,7 @@ def test_pagina_schema_en_programma_noemen_dezelfde_stappen(f, tmp_path):
     h = (tmp_path / "ai-regisseur/index.html").read_text()
     md = (tmp_path / "ai-regisseur/programma.md").read_text()
     namen = [s["naam"] for s in stappen(f, T)]
-    lijst = re.search(r'<ol class="dagen">.*?</ol>', h, re.S)[0]
+    lijst = h.split('<section id="lesdagen"')[1].split("</section>")[0]
     assert re.findall(r"<h3>(.*?)</h3>", lijst) == namen == re.findall(r"^## Stap \d+ van 11: (.*)$", md, re.M)
     graaf = json.loads(re.search(r'ld\+json">(.*?)</script>', h, re.S)[1])["@graph"]
     cursus = next(x for x in graaf if x["@type"] == "Course")

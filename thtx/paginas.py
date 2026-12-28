@@ -51,24 +51,17 @@ def _dia(t: dict) -> str:
 <figcaption>{e(d["bij"])}</figcaption></figure>'''
 
 
-def _feiten(f: dict) -> str:
-    feiten = [("Duur", f"{f['duur']}, {f['vorm'].lower()}"), ("Voorkennis", "Geen technische kennis nodig"),
-              ("Alleen", prijsregel(f["prijs_persoon"], f["btw"], " per persoon")),
-              ("Met je team", f"Vanaf {prijsregel(f['prijs_team_vanaf'], f['btw'], ' per persoon')}, tot en met {f['team_max']} personen")]
-    return f'''<dl class="feiten">{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in feiten)}</dl>'''
-
-
 def _quotes(f: dict, quotes: list[str]) -> str:
     return '<figure class="quotes"><blockquote>' + "".join(f"<p>“{e(q)}”</p>" for q in quotes) + f'</blockquote><figcaption>{e(f["quote_van"])}</figcaption></figure>'
 
 
-def _eerste_scherm(f: dict, t: dict) -> str:
-    return f'''<div class="opening breed"><div class="twee">
-<div><p class="stil">Leergang {e(t["voor"][0].lower() + t["voor"][1:])}</p><h1>{e(t["kop"])}</h1><p class="intro">{e(t["intro"])}</p>
-<div class="actie">{KNOP}<p class="cijfer"><span>{f["cijfer"]}</span><span>gaven deelnemers<br>aan de leergang</span></p></div></div>
-{_dia(t)}</div>
-{_feiten(f)}</div>
-'''
+def _paneel(f: dict, t: dict) -> str:
+    """De zwarte kolom met de belofte, de knop en de feiten. Op een breed scherm blijft hij staan terwijl je leest."""
+    kop = e(t["kop"]).replace("AI-strategie", '<span class="heel">AI-strategie</span>')
+    feiten = [("Duur", f"{f['duur']}, {f['vorm'].lower()}"), ("Alleen", prijsregel(f["prijs_persoon"], f["btw"], " per persoon")),
+              ("Met je team", f"Vanaf {prijsregel(f['prijs_team_vanaf'], f['btw'], ' per persoon')}"), ("Cijfer", f"{f['cijfer']}, gegeven door deelnemers")]
+    return f'''<div class="paneel zwart"><div><p class="stil">Leergang {e(t["voor"][0].lower() + t["voor"][1:])}</p><h1>{kop}</h1><p class="intro">{e(t["intro"])}</p>{KNOP}
+<dl>{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in feiten)}</dl></div></div>'''
 
 
 def _data(f: dict, t: dict, vandaag: date) -> str:
@@ -85,45 +78,66 @@ def _data(f: dict, t: dict, vandaag: date) -> str:
     return f'<ul class="startdata">{"".join(regels)}</ul>'
 
 
+def _dagen(route: list[dict]) -> str:
+    """De stappen per lesdag bij elkaar, met de dag groot ernaast. Een stap buiten de lesdagen krijgt een eigen rij."""
+    groepen: list[tuple[str, list[dict]]] = []
+    for s in route:
+        dag = s["wanneer"].split(",")[0] if s["wanneer"].startswith("Dag ") else ""
+        if dag and groepen and groepen[-1][0] == dag:
+            groepen[-1][1].append(s)
+        else:
+            groepen.append((dag, [s]))
+    uit = []
+    for dag, stap in groepen:
+        li = "".join(f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p><p class="stil">Klaar als: {e(i["klaar_als"][0].lower() + i["klaar_als"][1:])}</p></div></li>' for i in stap)
+        nr = f'<p class="nr" aria-hidden="true"><span>Dag</span>{dag[4:]}</p>' if dag else ""
+        uit.append(f'<div class="dag{"" if dag else " los"}">{nr}<ol>{li}</ol></div>')
+    return "".join(uit)
+
+
 def training(f: dict, t: dict, vandaag: date) -> str:
+    """Ontwerp C (gekozen 28-12-2026): links een vaste kolom, rechts de inhoud."""
     persoon, team = prijsregel(f["prijs_persoon"], f["btw"]), "vanaf " + prijsregel(f["prijs_team_vanaf"], f["btw"], " per persoon")
     klaar = {x["id"] for x in extras(f)}
-    s = [_eerste_scherm(f, t)]
-    v = t["vier_vragen"]
-    s.append(_sectie("vier-vragen", v["kop"], f'<p>{e(v["intro"])}</p><ol class="kaart">' + "".join(
-        f'<li><p class="stil">{e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></li>' for a, b, c in v["vragen"]) + "</ol>"))
-    s.append(_sectie("prijs", t["prijs"]["kop"], f'''<div class="drie"><div><p class="stil">Alleen</p><p class="groot">{persoon}</p><p>per persoon</p></div>
-<div><p class="stil">Met je team</p><p class="groot">Vanaf {prijsregel(f["prijs_team_vanaf"], f["btw"])}</p><p>per persoon, voor een team tot en met {f["team_max"]} personen</p></div>
-<div><p class="stil">Eerstvolgende leergang</p>{_data(f, t, vandaag)}</div></div>'''))
-    s.append(_sectie("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="" loading="lazy">'))
-    r = t["route"]
-    s.append(_sectie("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p><ol class="dagen">' + "".join(
-        f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p></div><div><p class="stil">Klaar als</p><p>{e(i["klaar_als"])}</p></div></li>'
-        for i in stappen(f, t)) + f'</ol><p>{e(r["agent"])} <a href="programma.md">{e(r["agent_link"])}</a>.</p>'))
-    vb = t["voorbereiden"]
-    s.append(_sectie("voorbereiden", vb["kop"], '<div class="vragen">' + "".join(
-        f'<div><h3>{e(kop)}</h3><ul>{"".join(f"<li>{e(r)}</li>" for r in regels)}</ul></div>' for kop, regels in vb["lijsten"]) + "</div>"))
+    v, r, vb, k = t["vier_vragen"], t["route"], t["voorbereiden"], t["kijk_mee"]
+    delen = [
+        ("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="">'),
+        ("vier-vragen", v["kop"], f'<p>{e(v["intro"])}</p><ol class="vier">' + "".join(f"<li><h3>{e(b)}</h3><p>{e(c)}</p></li>" for _, b, c in v["vragen"]) + "</ol>"),
+        ("resultaat", t["dia"]["kop"], _dia(t)),
+        ("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p>{_dagen(stappen(f, t))}<p>{e(r["agent"])} <a href="programma.md">{e(r["agent_link"])}</a>.</p>'),
+        # Beide quotes horen bij dezelfde deelnemer en staan daarom in één blok met één afzender.
+        ("ervaringen", t["ervaringen"]["kop"], _quotes(f, f["quotes"])),
+        ("kijk-mee", k["kop"], '<div class="beelden">' + "".join(
+            f'<figure><img src="../beeld/{n}.webp" width="1200" height="700" alt="{escape(alt)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>'
+            for n, alt, b in k["beelden"]) + f'</div><p class="stil">{e(k["bij"])}</p>{_rijen([k["link"]])}'),
+        ("trainer", t["trainer"]["kop"], _alineas(t["trainer"]["tekst"])),
+        ("voorbereiden", vb["kop"], "".join(f'<h3>{e(kop)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in regels)}</ul>' for kop, regels in vb["lijsten"])),
+    ]
     if klaar:
         x = t["extras"]
-        s.append(_sectie("extras", x["kop"], f'<p>{e(x["intro"])}</p><dl class="extras">' + "".join(
+        delen.append(("extras", x["kop"], f'<p>{e(x["intro"])}</p><dl class="extras">' + "".join(
             f'<div><dt><h3>{e(i["naam"])}</h3><span class="stil">{e(i["duur"])}</span></dt><dd>{e(x["tekst"][i["id"]])}</dd></div>' for i in extras(f)) + "</dl>"))
-    k = t["kijk_mee"]
-    s.append(_sectie("kijk-mee", k["kop"], '<div class="beelden">' + "".join(
-        f'<figure><img src="../beeld/{n}.webp" width="1200" height="700" alt="{escape(alt)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>'
-        for n, alt, b in k["beelden"]) + f'</div><p class="stil">{e(k["bij"])}</p>{_rijen([k["link"]])}'))
-    s.append(_sectie("trainer", t["trainer"]["kop"], _alineas(t["trainer"]["tekst"])))
-    # Beide quotes horen bij dezelfde deelnemer en staan daarom in één blok met één afzender.
-    s.append(_sectie("ervaringen", t["ervaringen"]["kop"], _quotes(f, f["quotes"])))
-    inb = _inbegrepen(f, t)
-    s.append(_sectie("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(r)}</li>" for r in inb) + f'</ul><p>{e(t["data"]["team"])}</p>'))
-    s.append(_sectie("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'))
     vul = {"persoon": prijsregel(f["prijs_persoon"], f["btw"], " per persoon"), "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal", "toegang tot een frontiermodel voor de duur van de leergang"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
-    s.append(_sectie("vragen", t["vragen"]["kop"], '<div class="vragen">' + "".join(
-        f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
-        if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"))
     a = t["aanvraag"]
-    s.append(_sectie("aanvraag", a["kop"], f'<p>{e(a["tekst"])}</p>{formulier(f, bool(komende(f["startdata"], vandaag)))}'))
-    return "".join(s)
+    delen += [
+        ("prijs", t["prijs"]["kop"], f'''<div class="prijzen"><div><p class="stil">Alleen</p><p class="groot">{persoon}</p><p>per persoon</p></div>
+<div><p class="stil">Met je team</p><p class="groot">Vanaf {prijsregel(f["prijs_team_vanaf"], f["btw"])}</p><p>per persoon, voor een team tot en met {f["team_max"]} personen</p></div>
+<div><p class="stil">Eerstvolgende leergang</p>{_data(f, t, vandaag)}</div></div>'''),
+        ("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(x)}</li>" for x in _inbegrepen(f, t)) + f'</ul><p>{e(t["data"]["team"])}</p>'),
+        ("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'),
+        ("vragen", t["vragen"]["kop"], '<div class="vragen">' + "".join(
+            f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
+            if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"),
+        ("aanvraag", a["kop"], f'<p>{e(a["tekst"])}</p>{formulier(f, bool(komende(f["startdata"], vandaag)))}'),
+    ]
+    html, donker = "", True  # de achtergronden wisselen elkaar af, ook als er een deel bij komt; de ervaringen zijn zwart
+    for naam, kop, inhoud in delen:
+        klas = "zwart" if naam == "ervaringen" else "creme" if donker else "wit"
+        donker = donker if naam == "ervaringen" else not donker
+        if naam == "aanvraag":
+            html += f'<div class="knopbalk">{KNOP}</div>\n'  # op een telefoon plakt deze balk onderaan tot je bij het formulier bent
+        html += f'<section id="{naam}" class="{klas}" aria-labelledby="k-{naam}"><h2 id="k-{naam}">{e(kop)}</h2>\n{inhoud}</section>\n'
+    return f'<div class="kolommen">{_paneel(f, t)}\n<div class="lees-kolom">{html}</div></div>'
 
 
 def _leergang(c: dict, t: dict) -> str:

@@ -12,6 +12,6 @@ De site van THTX voor training en advies over AI, in de huisstijl van Business D
 - `null` in een feitenbestand betekent: nog niet bekend, dus niet tonen.
 - Interne stukken staan in `docs/`. Die map blijft lokaal.
 
-## Eerste scherm
+## Leergangpagina
 
-Gekozen op 28-12-2026: ontwerp A, het resultaat. De bezoeker ziet een ingevulde dia uit het concept in tien dia's. Direct onder het eerste scherm staan de vier vragen uit de vragenkaart.
+Gekozen op 28-12-2026: ontwerp C, de vaste kolom. Links staan de belofte, de prijs en de knop. Op een laptop blijft die kolom staan terwijl je rechts leest. Op een telefoon blijft de knop onderaan in beeld tot je bij het formulier bent.

@@ -51,7 +51,21 @@ def test_training(gebouwd):
 def test_volgorde(gebouwd):
     h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
     assert re.findall(r'<section id="([a-z-]+)"', h) == [
-        "vier-vragen", "prijs", "voor-wie", "lesdagen", "voorbereiden", "extras", "kijk-mee", "trainer", "ervaringen", "data", "team", "vragen", "aanvraag"]
+        "voor-wie", "vier-vragen", "resultaat", "lesdagen", "ervaringen", "kijk-mee", "trainer", "voorbereiden", "extras", "prijs", "data", "team", "vragen", "aanvraag"]
+
+
+def test_vaste_kolom_heeft_belofte_prijs_en_knop(gebouwd):
+    h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
+    paneel = h.split('<div class="paneel zwart">')[1].split('<div class="lees-kolom">')[0]
+    assert "<h1>" in paneel and 'href="#aanvraag"' in paneel and all(x in paneel for x in ("2.650", "1.995", "8,7", "3 lesdagen"))
+    assert h.index('class="knopbalk"') < h.index('<section id="aanvraag"')  # de balk stopt vóór het formulier
+
+
+@pytest.mark.parametrize("met_extras", [True, False])
+def test_achtergronden_wisselen_af(f, t, met_extras):
+    h = training(klaar(f) if met_extras else f, t, date(2027, 1, 1))
+    klassen = re.findall(r'<section id="[a-z-]+" class="([a-z]+)"', h)
+    assert len(klassen) == 13 + met_extras and all(a != b for a, b in zip(klassen, klassen[1:]))
 
 
 def test_datum_op_de_pagina(f, t):
@@ -147,7 +161,7 @@ def test_training_toont_foto_bij_voor_wie(gebouwd):
     uit, _ = gebouwd
     h = (uit / "ai-regisseur/index.html").read_text()
     blok = h.split('<section id="voor-wie"')[1].split("</section>")[0]
-    assert '<img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="" loading="lazy">' in blok
+    assert '<img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="">' in blok  # staat op een laptop in het eerste scherm, dus niet lui laden
     assert h.count("blazer-geelgroen") == 1 and (uit / "beeld/blazer-geelgroen.webp").exists()
 
 
