@@ -32,6 +32,10 @@
       "leergang": "De AI-regisseur",
       "voor": "Jijzelf of iemand uit je team, zoals een programmaleider.",
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
+      "links": [
+        ["ai-voor-managers/", "Bekijk de training AI voor managers"],
+        ["ai-voorstel-beoordelen/", "Ligt er een AI-voorstel op tafel? Werk het hier uit"]
+      ],
       "modules": [
         "Basis: werken met AI",
         "Strategie en roadmap",

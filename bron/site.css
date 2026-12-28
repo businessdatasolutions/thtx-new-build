@@ -42,7 +42,7 @@ html:has(.ingang){scroll-padding-top:3.5rem}
 .persoon{grid-row:1/3;align-self:end;position:relative;z-index:1;overflow:hidden}.persoon img{display:block;width:100%;height:560px;object-fit:cover;object-position:top}
 .leergang:last-child .persoon img{transform:translateY(-6px) scale(1.6);transform-origin:top} /* deze foto is van verder weg genomen */
 .gegevens{padding-bottom:32px}.gegevens h2{margin-bottom:20px;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.03;letter-spacing:-.035em}
-.leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}.leergang dd{margin:0}
+.leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}.leergang dd{margin:0}.meer{font-weight:600;margin:4px 0 8px}
 .leerdagen{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;padding-block:36px 48px;color:var(--bg-page)}
 .leerdagen::before{content:"";position:absolute;inset:0 -100vw;background:var(--supporting)}.leerdagen>div{position:relative}
 .dagkop{margin:0 0 20px;font-size:1.75rem;font-weight:600;line-height:1.1;letter-spacing:-.02em}.leergang ol{list-style:none;margin:0;padding:0}

@@ -56,6 +56,8 @@ def schema(f: dict, pagina: str, vandaag: date, route: list[dict] = ()) -> list[
         return [org, {"@type": "WebSite", "@id": ADRES + "#site", "name": "THTX", "url": ADRES, "inLanguage": "nl", "publisher": {"@id": ORG}}]
     if pagina == "privacy":
         return [org, _kruimels("Privacy", ADRES + "privacy/")]
+    if pagina == "voorstel":
+        return [org, _kruimels("AI-voorstel beoordelen", ADRES + "ai-voorstel-beoordelen/")]
     trainer = {"@type": "Person", "@id": TRAINER, "name": f["trainer"]["naam"], "jobTitle": "Trainer", "worksFor": {"@id": ORG}}
     if f["trainer"]["url"]:
         trainer["sameAs"] = [f["trainer"]["url"]]

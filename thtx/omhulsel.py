@@ -46,6 +46,8 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
     graaf = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False).replace("<", "\\u003c")
     ld = f'<script type="application/ld+json">{graaf}</script>\n' if schema else ""
     script = f'<script src="{w}formulier.js" defer></script>\n' if "<form" in inhoud else ""
+    if 'class="hoofdstuk"' in inhoud:
+        script = f'<link rel="stylesheet" href="{w}ai-voorstel.css">\n<script src="{w}ai-voorstel.js" defer></script>\n'
     agent = '<link rel="alternate" type="text/markdown" href="programma.md" title="Het programma voor AI-assistenten">\n' if pad == "ai-voor-managers/" else ""
     return f"""<!DOCTYPE html>
 <html lang="nl">

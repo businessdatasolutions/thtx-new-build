@@ -100,8 +100,8 @@ def test_sitemap_met_github(livesite):
 def test_robots_en_sitemap(livesite, tmp_path_factory):
     assert (livesite / "robots.txt").read_text() == "User-agent: *\nAllow: /\n\nSitemap: https://thtx.nl/sitemap.xml\n"
     x = (livesite / "sitemap.xml").read_text()
-    assert x.count("<loc>") == x.count("<lastmod>2026-12-28</lastmod>") == 3
-    assert all(f"<loc>https://thtx.nl/{p}</loc>" in x for p in ("", "ai-voor-managers/", "privacy/"))
+    assert x.count("<loc>") == x.count("<lastmod>2026-12-28</lastmod>") == 4
+    assert all(f"<loc>https://thtx.nl/{p}</loc>" in x for p in ("", "ai-voor-managers/", "ai-voorstel-beoordelen/", "privacy/"))
     proef = tmp_path_factory.mktemp("proef")
     bouw.bouw(proef, live=False, vandaag=date(2027, 1, 1), f=feiten())
     assert not (proef / "sitemap.xml").exists()

@@ -158,7 +158,8 @@
         "Met de vraagtoets controleer je of je AI-vraag over de koers gaat."
       ]
     ],
-    "bij": "Echt lesmateriaal. De voorbeelden gaan over een verzonnen bedrijf."
+    "bij": "Echt lesmateriaal. De voorbeelden gaan over een verzonnen bedrijf.",
+    "link": ["../ai-voorstel-beoordelen/", "Probeer het zelf: maak van een AI-voorstel één pagina voor je MT"]
   },
   "trainer": {
     "kop": "Je krijgt les van Witek ten Hove",

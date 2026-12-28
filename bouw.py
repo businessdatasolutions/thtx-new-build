@@ -21,15 +21,16 @@ def _tekst(naam: str) -> dict:
 
 def bouw(uit: Path, live: bool, vandaag: date, f: dict | None = None) -> list[str]:
     f = f or laad(HIER / "gegevens/ai-voor-managers.json")
-    tt, th, tp = _tekst("ai-voor-managers"), _tekst("home"), _tekst("privacy")
+    tt, th, tp, tv = _tekst("ai-voor-managers"), _tekst("home"), _tekst("privacy"), _tekst("ai-voorstel")
     if live and (fouten := live_fouten(f) + open_punten(tt, f) + concept_punten(th)):
         raise SystemExit("De site kan nog niet live:\n- " + "\n- ".join(fouten))
     shutil.rmtree(uit, ignore_errors=True)
     uit.mkdir(parents=True)
-    for los in ("shared.css", "site.css", "formulier.js"):
+    for los in ("shared.css", "site.css", "formulier.js", "ai-voorstel.css", "ai-voorstel.js"):
         shutil.copy(HIER / "bron" / los, uit)
     shutil.copytree(HIER / "bron/beeld", uit / "beeld")
-    paginas = {"": ("home", th, home(f, th)), "ai-voor-managers/": ("training", tt, training(f, tt, vandaag)), "privacy/": ("privacy", tp, privacy(f, tp))}
+    paginas = {"": ("home", th, home(f, th)), "ai-voor-managers/": ("training", tt, training(f, tt, vandaag)),
+               "ai-voorstel-beoordelen/": ("voorstel", tv, (HIER / "bron/ai-voorstel.html").read_text()), "privacy/": ("privacy", tp, privacy(f, tp))}
     for pad, (soort, t, inhoud) in paginas.items():
         (uit / pad).mkdir(exist_ok=True)
         (uit / pad / "index.html").write_text(omhulsel(t["titel"], t["omschrijving"], pad, inhoud, schema(f, soort, vandaag, stappen(f, tt)), live, t["gewijzigd"]))

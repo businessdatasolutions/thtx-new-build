@@ -98,7 +98,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     k = t["kijk_mee"]
     s.append(_sectie("kijk-mee", k["kop"], '<div class="beelden">' + "".join(
         f'<figure><img src="../beeld/{n}.webp" width="1200" height="700" alt="{escape(alt)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>'
-        for n, alt, b in k["beelden"]) + f'</div><p class="stil">{e(k["bij"])}</p>'))
+        for n, alt, b in k["beelden"]) + f'</div><p class="stil">{e(k["bij"])}</p><p class="meer"><a href="{k["link"][0]}">{e(k["link"][1])}</a></p>'))
     s.append(_sectie("trainer", t["trainer"]["kop"], _alineas(t["trainer"]["tekst"])))
     # Beide quotes horen bij dezelfde deelnemer en staan daarom in één blok met één afzender.
     s.append(_sectie("ervaringen", t["ervaringen"]["kop"], _quotes(f, f["quotes"])))
@@ -119,9 +119,10 @@ def _leergang(c: dict, t: dict) -> str:
     # Twee modules van een dagdeel vormen samen een dag. De nummers staan niet in beeld; start houdt ze goed voor een schermlezer.
     dagen = "".join(f'<div><p class="dagkop">Dag {i // 2 + 1}</p><ol start="{i + 1}">{"".join(li[i:i + 2])}</ol></div>' for i in range(0, len(li), 2))
     status = "" if t["leergangen_vast"] else f'<p class="stil">{e(t["leergang_status"])}</p>'
+    link = "".join(f'<p class="meer"><a href="{a}">{e(b)}</a></p>' for a, b in c.get("links", []))
     return f'''<section id="{c["id"]}" class="leergang" aria-labelledby="k-{c["id"]}"><div class="breed">
 <div class="persoon"><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt="" loading="lazy"></div>
-<div class="gegevens"><h2 id="k-{c["id"]}">{e(c["vraag"])}</h2><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dagdeel, samen {len(c["modules"]) // 2} dagen.</dd></dl>{status}</div>
+<div class="gegevens"><h2 id="k-{c["id"]}">{e(c["vraag"])}</h2><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dagdeel, samen {len(c["modules"]) // 2} dagen.</dd></dl>{link}{status}</div>
 <div class="leerdagen">{dagen}</div></div></section>
 '''
 

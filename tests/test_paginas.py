@@ -30,7 +30,7 @@ def gebouwd(f, tmp_path):
 
 def test_paden(gebouwd):
     uit, paden = gebouwd
-    assert paden == ["", "ai-voor-managers/", "privacy/"] and (uit / "404.html").exists()
+    assert paden == ["", "ai-voor-managers/", "ai-voorstel-beoordelen/", "privacy/"] and (uit / "404.html").exists()
 
 
 def test_training(gebouwd):
@@ -97,6 +97,8 @@ def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
     for (anker, vraag), naam in zip(vragen, ("regisseur", "aanjager", "kadermaker", "procesbouwer"), strict=True):
         blok = ingang.split(f'<section id="{anker}"')[1].split("</section>")[0]
         assert f">{vraag}</h2>" in blok and f"De AI-{naam}</h3>" in blok and "Concept." in blok and "Jijzelf of iemand uit je team" in blok and "<p>" not in blok.split("<h3>")[0]  # geen makkelijk antwoord op de vraag
+        assert ('href="ai-voor-managers/"' in blok) == (naam == "regisseur")  # alleen deze leergang bestaat al, als AI voor managers
+        assert ('href="ai-voorstel-beoordelen/"' in blok) == (naam == "regisseur")
         assert blok.count("<li><h4>") == 6 and "€" not in blok  # zes modules, nog geen prijs
     assert ingang.index('class="breed rij"') < ingang.index('class="knop"') < ingang.index("<section")  # de knop staat onder de personen
     assert ingang.count('class="knop"') == 1 and "<script" not in ingang and "Wat zeg jij terug?" not in ingang
@@ -104,7 +106,7 @@ def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
 
 def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
     uit, _ = gebouwd
-    for pad in ("index.html", "ai-voor-managers/index.html", "privacy/index.html", "404.html"):
+    for pad in ("index.html", "ai-voor-managers/index.html", "ai-voorstel-beoordelen/index.html", "privacy/index.html", "404.html"):
         kop = (uit / pad).read_text().split('<header class="kop">')[1].split("</header>")[0]
         assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training Business Excellence")
         assert '<p class="belofte" lang="en">' in kop
