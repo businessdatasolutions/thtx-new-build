@@ -1,0 +1,44 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"  # elke maandag, zodat een verlopen startdatum verdwijnt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pytest
+      - run: python3 -m pytest -q -m "not browser"
+      # Alleen met de repo-variabele LIVE=true is de site vindbaar voor zoekmachines.
+      - run: python3 bouw.py ${{ vars.LIVE == 'true' && '--live' || '' }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: uit
+
+  deploy:
+    needs: bouw
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

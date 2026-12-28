@@ -5,9 +5,12 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 import pytest
-from playwright.sync_api import sync_playwright
 
 import bouw
+
+# GitHub heeft geen Playwright: daar slaat pytest dit bestand over.
+sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
+pytestmark = pytest.mark.browser
 
 FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
 
