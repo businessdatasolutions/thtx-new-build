@@ -151,6 +151,21 @@
       }
     ]
   },
+  "voorbereiden": {
+    "kop": "Dit neem je mee en hier houd je rekening mee",
+    "lijsten": [
+      ["Neem mee", [
+        "Eén strategische AI-vraag uit je eigen organisatie",
+        "Je laptop, op alle drie de lesdagen",
+        "Je ingevulde vragenkaart van dag 1, op dag 2 en 3"
+      ]],
+      ["Houd rekening met", [
+        "Tussen dag 2 en 3 voer je een klein experiment uit op je eigen werk. Houd daar tijd voor vrij.",
+        "Doen er mensen mee aan je experiment? Vraag hun vooraf toestemming en maak hun antwoorden anoniem voordat je ze in een AI-tool zet.",
+        "Zet geen vertrouwelijke gegevens van je organisatie in een AI-tool. We werken met openbare of verzonnen gegevens."
+      ]]
+    ]
+  },
   "extras": {
     "kop": "Je krijgt meer dan drie lesdagen",
     "intro": "Dit is bij de prijs inbegrepen.",

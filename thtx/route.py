@@ -44,6 +44,7 @@ def programma(f: dict, t: dict, vandaag: date) -> str:
 - klaar als: {stap["klaar_als"]}
 - volgende stap: {volgende}
 """)
+    lijsten = "".join(f"\n## {kop}\n\n" + "".join(f"- {r}\n" for r in regels) for kop, regels in t["voorbereiden"]["lijsten"])
     dias = "".join(f"{i}. {d}\n" for i, d in enumerate(t["dia"]["lijst"], 1))
     return f"""# {f["naam"]}: het programma
 
@@ -63,7 +64,7 @@ De stappen staan in volgorde. Een stap is af als de regel bij "klaar als" klopt.
 
 ## Planning
 
-{_planning(f, {x["id"] for x in s}, vandaag)}{"".join(blokken)}
+{_planning(f, {x["id"] for x in s}, vandaag)}{lijsten}{"".join(blokken)}
 ## De tien dia's
 
 {dias}"""

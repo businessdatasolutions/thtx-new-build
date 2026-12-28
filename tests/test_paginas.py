@@ -51,7 +51,7 @@ def test_training(gebouwd):
 def test_volgorde(gebouwd):
     h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
     assert re.findall(r'<section id="([a-z-]+)"', h) == [
-        "vier-vragen", "prijs", "voor-wie", "lesdagen", "extras", "kijk-mee", "trainer", "ervaringen", "data", "team", "vragen", "aanvraag"]
+        "vier-vragen", "prijs", "voor-wie", "lesdagen", "voorbereiden", "extras", "kijk-mee", "trainer", "ervaringen", "data", "team", "vragen", "aanvraag"]
 
 
 def test_datum_op_de_pagina(f, t):
@@ -156,6 +156,14 @@ def test_toegang_tot_frontiermodel_staat_bij_de_prijs_en_in_de_vraag(gebouwd):
     prijs, vragen = (h.split(f'<section id="{i}"')[1].split("</section>")[0] for i in ("data", "vragen"))
     assert "Toegang tot een frontiermodel" in prijs and "voor de duur van de leergang</li>" in prijs
     assert "toegang tot een frontiermodel voor de duur van de leergang" in vragen
+
+
+def test_meenemen_en_rekening_houden_staan_op_de_pagina_en_in_het_programma(gebouwd):
+    map_ = gebouwd[0] / "ai-regisseur"
+    blok = (map_ / "index.html").read_text().split('<section id="voorbereiden"')[1].split("</section>")[0]
+    md = (map_ / "programma.md").read_text()
+    for tekst in ("Neem mee", "Je laptop", "Houd rekening met", "Zet geen vertrouwelijke gegevens", "Houd daar tijd voor vrij"):
+        assert tekst in blok and tekst in md
 
 
 def test_leergang_heeft_hetzelfde_programma_als_op_home(gebouwd):

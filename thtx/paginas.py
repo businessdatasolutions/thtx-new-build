@@ -100,6 +100,9 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     s.append(_sectie("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p><ol class="dagen">' + "".join(
         f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p></div><div><p class="stil">Klaar als</p><p>{e(i["klaar_als"])}</p></div></li>'
         for i in stappen(f, t)) + f'</ol><p>{e(r["agent"])} <a href="programma.md">{e(r["agent_link"])}</a>.</p>'))
+    vb = t["voorbereiden"]
+    s.append(_sectie("voorbereiden", vb["kop"], '<div class="vragen">' + "".join(
+        f'<div><h3>{e(kop)}</h3><ul>{"".join(f"<li>{e(r)}</li>" for r in regels)}</ul></div>' for kop, regels in vb["lijsten"]) + "</div>"))
     if klaar:
         x = t["extras"]
         s.append(_sectie("extras", x["kop"], f'<p>{e(x["intro"])}</p><dl class="extras">' + "".join(
