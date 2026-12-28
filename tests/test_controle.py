@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import bouw
-from thtx.controle import controleer
+from thtx.controle import STIJLBOEK, controleer
 
 T = "ai-voor-managers/index.html"
 FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
@@ -62,7 +62,8 @@ def test_goede_livesite(livesite):
     (T, "Nee. Voor AI", "Nee. " + "woord " * 60 + "Voor AI", "langer dan 60 woorden"),
     ("site.css", "h1{", "h1{color:#fff;", "kleurcode"),
     ("site.css", "h1{", "@font-face{}h1{", "@font-face"),
-    ("shared.css", "#d4db3e", "#d4db3f", "stijlboek"),
+    # Het stijlboek staat alleen op de computer van de eigenaar, niet op GitHub.
+    pytest.param("shared.css", "#d4db3e", "#d4db3f", "stijlboek", marks=pytest.mark.skipif(not STIJLBOEK.exists(), reason="geen stijlboek")),
     ("index.html", "Bekijk de training", "Bekijk de gratis training", "verboden tekst: gratis"),
     ("index.html", "Bekijk de training", "Bekijk 10X", "verboden tekst: 10X"),
     ("index.html", "Bekijk de training", "Bekijk BDS", "verboden tekst: BDS"),
