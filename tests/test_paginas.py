@@ -40,7 +40,7 @@ def test_training(gebouwd):
     assert "8,7" in h and "3 deelnemers" not in h
     assert "Super actueel onderwerp op mijn werk." in h and h.count("Deelnemer, december 2026") == 1
     assert "€\u00a02.650" in h
-    for pad in ("index.html", "ai-voor-managers/index.html", "ai-voor-managers/programma.md"):
+    for pad in ("ai-voor-managers/index.html", "ai-voor-managers/programma.md"):
         tekst = (gebouwd[0] / pad).read_text()
         assert "anaf €\u00a01.995 per persoon" in tekst and "15.900" not in tekst, pad
     assert "Meld je aan voor de eerste training" in h
@@ -91,7 +91,7 @@ def test_noindex_alleen_buiten_live(f, gebouwd, tmp_path_factory, monkeypatch):
 
 def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    ingang = h.split('<div class="ingang">')[1].split('<section id="trainingen"')[0]
+    ingang = h.split('<div class="ingang">')[1].split('<section id="ervaringen"')[0]
     vragen = re.findall(r'<a href="#([^"]+)"><span class="ballon">(.*?)</span>', ingang)
     assert [v for _, v in vragen] == ["Waar beginnen we met AI?", "Wie leert ons met AI werken?", "Wat mag wel en niet met AI?", "Kan AI dit niet voor ons doen?"]
     for (anker, vraag), naam in zip(vragen, ("regisseur", "aanjager", "kadermaker", "procesbouwer"), strict=True):
@@ -117,16 +117,15 @@ def test_home_heeft_de_belofte_en_de_knop_alle_trainingen(gebouwd):
     assert '<p class="zin">Krijg grip op AI, maak scherpe keuzes. Trainingen voor directie, MT en leidinggevenden.</p>' in h and '<a class="knop" href="#trainingen">Alle trainingen</a>' in h
 
 
-def test_home_heeft_vier_leergangen_trainingen_en_ervaringen(gebouwd):
+def test_home_heeft_vier_leergangen_en_ervaringen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    assert "laten bouwen" not in h and h.count("<section") == 6
+    assert "laten bouwen" not in h and h.count("<section") == 5
 
 
-def test_home_toont_trainingen_met_resultaat_en_bewijs(gebouwd):
+def test_home_toont_bewijs_en_voorlopig_geen_losse_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    training, bewijs = h.split('<section id="trainingen"')[1].split("</section>")[0], h.split('<section id="ervaringen"')[1].split("</section>")[0]
-    assert ">Trainingen</h2>" in training and "<h3>AI voor managers</h3>" in training and 'href="ai-voor-managers/"' in training
-    assert 'class="deck"' in training and "ingevuld voor een verzonnen bedrijf" in training
+    bewijs = h.split('<section id="ervaringen"')[1].split("</section>")[0]
+    assert 'class="deck"' not in h and 'class="feiten"' not in h and ">Trainingen</h2>" not in h  # komt later bij een leergang
     assert "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>" in h  # home gaat over het hele aanbod
     assert "Deelnemers geven AI voor managers een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
 

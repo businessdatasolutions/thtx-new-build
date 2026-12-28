@@ -166,6 +166,8 @@ def test_vraag_scrolt_naar_leergang_en_knop_blijft_zichtbaar(browser, adres, bre
         b, kop = balk.bounding_box(), g.locator(".leergang h2").nth(i).bounding_box()
         assert in_beeld(b) and in_beeld(kop) and kop["y"] >= b["y"] + b["height"], i  # de balk bedekt de kop niet
     balk.locator(".knop").click()
-    assert in_beeld(g.locator("#k-trainingen").bounding_box())
-    assert balk.bounding_box()["y"] + balk.bounding_box()["height"] <= 1  # bij de trainingen is de knop niet meer nodig
+    assert in_beeld(g.locator(".leergang h2").first.bounding_box())
+    assert in_beeld(balk.bounding_box())
+    g.evaluate("scrollTo(0, document.body.scrollHeight)")
+    assert balk.bounding_box()["y"] + balk.bounding_box()["height"] <= g.locator("#ervaringen").bounding_box()["y"] + 1  # de balk bedekt de ervaringen niet
     c.close()

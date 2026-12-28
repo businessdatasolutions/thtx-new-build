@@ -34,9 +34,9 @@ nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 @media(hover:hover){.rij a:hover .ballon{background:var(--supporting);color:var(--bg-page)}}
 /* De balk met de knop blijft in beeld tot het blok Trainingen: onderaan tot je erlangs bent, daarna bovenaan. */
 .balk{position:sticky;top:0;bottom:0;z-index:2;background:var(--supporting);padding-block:14px}.balk .knop{font-size:1.25rem;padding:13px 28px}.balk :focus-visible{outline-color:var(--bg-page)}
-html:has(.ingang){scroll-padding-top:6.5rem}#trainingen{scroll-margin-top:-6.5rem}
+html:has(.ingang){scroll-padding-top:6.5rem}
 @media(prefers-reduced-motion:no-preference){html:has(.ingang){scroll-behavior:smooth}}
-.leergang{padding-block:28px}.leergang .breed{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 56px;align-items:center}.balk+.leergang .breed{border-top:0}
+.leergang{padding-block:28px}.leergang .breed{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 56px;align-items:center}.leergang:first-child .breed{border-top:0}
 .vraag{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}.vraag img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:top;background:var(--bg-cream)}.vraag h2{margin:0}
 .leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}
 .leergang ol{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg-page);border:1px solid var(--border-strong);counter-reset:dag}
@@ -55,7 +55,6 @@ h4{margin:0 0 4px;font-size:1.0625rem;line-height:1.4}.leergang li p{margin:0;li
 .dia{padding:28px 26px}.dia-kop{border-bottom:2px solid var(--supporting);padding-bottom:10px;margin-bottom:18px}.dia .stil{margin:22px 0 2px}
 .feiten{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 32px;margin:44px 0 0;border-top:1px solid var(--supporting);padding-top:18px}
 .feiten dt{color:var(--text-secondary)}dd{margin:0}
-#trainingen h2{margin-bottom:28px}#trainingen .twee{align-items:start}#trainingen h3{margin-bottom:8px}
 
 section{padding-block:64px}
 section .breed{border-top:1px solid var(--border-strong);padding-top:40px;max-width:1116px;padding-inline:0}

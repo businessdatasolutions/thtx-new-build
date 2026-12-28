@@ -90,7 +90,7 @@ def _pagina(pad: str, bron: str, p: Pagina, live: bool) -> list[str]:
                 meld(f"antwoord langer dan 60 woorden: {vraag}")
             if NAAM not in antwoord:
                 meld(f"antwoord noemt {NAAM} niet: {vraag}")
-    elif not any(link.split("#")[0].endswith("ai-voor-managers/") for link in p.links):
+    elif pad != "index.html" and not any(link.split("#")[0].endswith("ai-voor-managers/") for link in p.links):
         meld("geen link naar de training")
     if pad != "404.html":
         if p.canonical != ADRES + pad.removesuffix("index.html"):

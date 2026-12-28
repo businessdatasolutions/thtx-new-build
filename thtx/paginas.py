@@ -129,16 +129,12 @@ def _ingang(t: dict) -> str:
     rij = "".join(f'''<a href="#{c["id"]}"><span class="ballon">{e(c["vraag"])}</span><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt=""></a>''' for c in t["collegas"])
     return f'''<div class="zaal"><nav class="breed rij" aria-label="Vier vragen over AI">{rij}</nav></div>
 <div class="balk"><div class="breed"><a class="knop" href="#trainingen">{e(t["knop"])}</a></div></div>
-{"".join(_leergang(c, t) for c in t["collegas"])}'''
+<div id="trainingen">{"".join(_leergang(c, t) for c in t["collegas"])}</div>'''
 
 
-def home(f: dict, t: dict, training: dict) -> str:
+def home(f: dict, t: dict) -> str:
     return f'''<div class="ingang"><div class="breed held"><h1>{e(t["kop"])}</h1><p class="zin">{e(t["belofte"])}</p></div>
 {_ingang(t)}</div>
-<section id="trainingen" aria-labelledby="k-trainingen"><div class="breed"><h2 id="k-trainingen">{e(t["trainingen_kop"])}</h2><div class="twee"><div><h3>{e(t["training_kop"])}</h3><p>{e(t["training"])}</p>
-<p><a href="ai-voor-managers/">{e(t["training_link"])}</a></p></div>
-{_dia(training)}</div>
-{_feiten(f)}</div></section>
 {_sectie("ervaringen", t["ervaringen_kop"], _quotes(f, f["quotes"][:1]))}'''
 
 
