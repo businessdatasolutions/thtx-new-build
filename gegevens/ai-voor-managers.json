@@ -1,0 +1,28 @@
+{
+  "naam": "AI voor managers",
+  "url": "https://thtx.nl/ai-voor-managers/",
+  "duur": "3 lesdagen",
+  "groep_min": null,
+  "groep_max": 8,
+  "team_max": 8,
+  "taal": "Nederlands",
+  "vorm": "Klassikaal",
+  "tijden": null,
+  "voorkennis": "Geen technische kennis van AI. Wel ervaring met strategische vraagstukken.",
+  "voorbereiding": "Per lesdag een korte voorbereiding uit het playbook.",
+  "prijs_persoon": 2650,
+  "prijs_team": 15900,
+  "btw": "onbekend",
+  "cijfer": "8,7",
+  "cijfer_aantal": 3,
+  "cijfer_periode": "najaar 2026",
+  "startdata": [],
+  "extras": [
+    {"id": "gesprek", "naam": "Gesprek vooraf", "duur": "30 minuten", "klaar": false},
+    {"id": "gemini", "naam": "Google Gemini", "duur": "Tot en met het terugkomuur", "klaar": false},
+    {"id": "playbook", "naam": "Online playbook", "duur": "Een jaar, met updates", "klaar": false},
+    {"id": "terugkomuur", "naam": "Terugkomuur", "duur": "Online, 90 dagen na dag 3", "klaar": false}
+  ],
+  "trainer": {"naam": "Witek ten Hove", "url": null},
+  "mail": "witek@businessdatasolutions.nl"
+}
