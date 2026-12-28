@@ -100,7 +100,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
 
 def home(f: dict, t: dict) -> str:
     return f'''<div class="held"><div class="breed"><h1>{e(t["kop"])}</h1><img src="beeld/jasje-donker.webp" width="900" height="1200" alt="" fetchpriority="high"></div>
-<div class="donker"><div class="breed"><p class="intro">{e(t["intro"])}</p><a class="knop" href="ai-voor-managers/">{e(t["knop"])}</a></div></div></div>
+<div class="donker"><div class="breed"><p class="zin">{e(t["belofte"])}</p><p class="intro">{e(t["intro"])}</p><a class="knop" href="ai-voor-managers/">{e(t["knop"])}</a></div></div></div>
 <section id="training" aria-labelledby="k-training"><div class="breed twee"><div><h2 id="k-training">{e(t["training_kop"])}</h2><p>{e(t["training"])}</p>
 <p><a href="ai-voor-managers/">{e(t["knop"])}</a></p></div>
 <dl class="feiten staand"><div><dt>Duur</dt><dd>{f["duur"]}, {f["vorm"].lower()}</dd></div><div><dt>Alleen</dt><dd>{prijsregel(f["prijs_persoon"], f["btw"], " per persoon")}</dd></div>

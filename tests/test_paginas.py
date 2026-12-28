@@ -100,6 +100,11 @@ def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
         assert '<p class="belofte" lang="en">' in kop
 
 
+def test_home_heeft_belofte_tussen_kop_en_uitleg(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    assert h.index("Leer leiden met AI</h1>") < h.index('<p class="zin">Krijg grip op AI, maak scherpe keuzes</p>') < h.index('class="intro"')
+
+
 def test_home_gaat_alleen_over_de_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     assert "laten bouwen" not in h and h.count("<section") == 1

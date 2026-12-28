@@ -24,6 +24,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px 28px}.kop nav a{text-decoration:none;pad
 .held{position:relative}.held h1{max-width:12.5em;padding-block:64px 26px}
 .held img{position:absolute;bottom:0;right:max(32px,(100% - 1116px)/2);width:min(31rem,42%);height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;pointer-events:none}
 .donker{background:var(--supporting);color:var(--bg-page);padding-block:30px 84px}.donker .intro{max-width:min(32em,50vw);margin-bottom:28px}
+.zin{font-size:1.5rem;font-weight:700;line-height:1.3;max-width:min(26em,50vw);margin-bottom:12px}
 .donker :focus-visible{outline-color:var(--bg-page)}
 .twee{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .stil{margin-bottom:6px}.opening h1+.intro{margin-top:20px}
@@ -72,7 +73,7 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}le
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
 @media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten:not(.staand){grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
-@media(max-width:940px){.held h1{padding-block:20px 0}.held img{position:static;display:block;width:min(15rem,70%);margin:12px auto 0}.donker{padding-block:26px 32px}.donker .intro{max-width:32em;margin-bottom:22px}}
+@media(max-width:940px){.held h1{padding-block:20px 0}.held img{position:static;display:block;width:min(15rem,70%);margin:12px auto 0}.donker{padding-block:26px 32px}.donker .intro{max-width:32em;margin-bottom:22px}.zin{max-width:none}}
 @media(max-width:600px){.kop .breed{padding-block:14px;gap:12px}.merk{gap:5px}.merk svg{height:60px}.merk b{font-size:1.4rem}.merk small{font-size:.8rem}.belofte{padding-left:12px;font-size:.9375rem}}
 @media(max-width:600px){#voor-wie .breed{display:block}#voor-wie img{width:min(15rem,70%);margin:20px auto 0}}
 @media(max-width:374px){.merk small{display:none}.merk b{margin:0}}
