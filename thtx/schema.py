@@ -20,7 +20,7 @@ def _kruimels(naam: str, url: str) -> dict:
         {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(stappen, 1)]}
 
 
-def _training(f: dict, vandaag: date) -> dict:
+def _training(f: dict, vandaag: date, route: list[dict]) -> dict:
     cursus = {
         "@type": "Course", "@id": f["url"] + "#training", "name": f["naam"], "url": f["url"], "inLanguage": "nl",
         "description": "Training van 3 lesdagen voor directie, MT en managers. Je maakt een AI-strategie voor je eigen organisatie.",
@@ -28,6 +28,8 @@ def _training(f: dict, vandaag: date) -> dict:
         "offers": [_aanbod("Per persoon", f["prijs_persoon"], f["btw"]),
                    _aanbod(f"Team tot en met {f['team_max']} personen", f["prijs_team"], f["btw"])],
     }
+    if route:
+        cursus["syllabusSections"] = [{"@type": "Syllabus", "name": s["naam"], "description": s["doen"]} for s in route]
     if data := komende(f["startdata"], vandaag):
         cursus["hasCourseInstance"] = [{
             "@type": "CourseInstance", "courseMode": "Onsite", "startDate": s["dagen"][0], "endDate": s["dagen"][-1],
@@ -39,7 +41,7 @@ def _training(f: dict, vandaag: date) -> dict:
     return cursus
 
 
-def schema(f: dict, pagina: str, vandaag: date) -> list[dict]:
+def schema(f: dict, pagina: str, vandaag: date, route: list[dict] = ()) -> list[dict]:
     org = {"@type": "Organization", "@id": ORG, "name": "THTX", "url": ADRES, "logo": ADRES + "beeld/logo.svg", "email": f["mail"],
            "parentOrganization": {"@type": "Organization", "name": "Business Data Solutions", "url": "https://businessdatasolutions.nl/"}}
     if pagina == "home":
@@ -49,4 +51,4 @@ def schema(f: dict, pagina: str, vandaag: date) -> list[dict]:
     trainer = {"@type": "Person", "@id": TRAINER, "name": f["trainer"]["naam"], "jobTitle": "Trainer", "worksFor": {"@id": ORG}}
     if f["trainer"]["url"]:
         trainer["sameAs"] = [f["trainer"]["url"]]
-    return [org, trainer, _training(f, vandaag), _kruimels(f["naam"], f["url"])]
+    return [org, trainer, _training(f, vandaag, route), _kruimels(f["naam"], f["url"])]

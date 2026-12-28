@@ -6,7 +6,18 @@
   "kop": "AI voor managers: in drie dagen een AI-strategie voor je eigen organisatie",
   "intro": "Je brengt één strategische AI-vraag mee. Na dag 3 heb je een concept in tien dia's, met een eerste prioriteit die je zelf hebt getest.",
   "dia": {
-    "lijst": ["Vragenkaart", "Aanleiding", "Strategische doelen", "Eerste prioriteit", "Adoptie", "Roadmap jaar 1", "Governance, ethiek en privacy", "Randvoorwaarden", "Risicoanalyse", "Conclusie"],
+    "lijst": [
+      "Vragenkaart",
+      "Aanleiding",
+      "Strategische doelen",
+      "Eerste prioriteit",
+      "Adoptie",
+      "Roadmap jaar 1",
+      "Governance, ethiek en privacy",
+      "Randvoorwaarden",
+      "Risicoanalyse",
+      "Conclusie"
+    ],
     "nu": 4,
     "tekst": "De AI stelt bij elke klacht een categorie en een urgentie voor. Een medewerker beslist.",
     "waarom": "Een klacht duurt nu gemiddeld 9 werkdagen. Elke afdeling ziet alleen de eigen klachten.",
@@ -16,10 +27,26 @@
     "kop": "Je beantwoordt vier vragen voor je eigen organisatie",
     "intro": "Op dag 1 schrijf je je eerste antwoorden op. Elke dag scherp je ze aan, zodat je ziet hoe je denken verandert.",
     "vragen": [
-      ["Richting", "Welke richting kies je?", "Je bepaalt welke plek je organisatie wil innemen, en welk aantrekkelijk alternatief je laat liggen."],
-      ["Transformeren", "Hoe verander je zonder het huidige werk te breken?", "Je houdt het bestaande werk op orde en maakt ruimte voor iets nieuws."],
-      ["Investeren", "Hoe investeer je veilig?", "Je begint met een kleine inzet. Pas als die iets oplevert, besluit je over de volgende stap."],
-      ["Roadmap", "Hoe maak je een roadmap als stap 2 nog onzeker is?", "Je spreekt per fase af wanneer je doorgaat, en wat je doet als het tegenvalt."]
+      [
+        "Richting",
+        "Welke richting kies je?",
+        "Je bepaalt welke plek je organisatie wil innemen, en welk aantrekkelijk alternatief je laat liggen."
+      ],
+      [
+        "Transformeren",
+        "Hoe verander je zonder het huidige werk te breken?",
+        "Je houdt het bestaande werk op orde en maakt ruimte voor iets nieuws."
+      ],
+      [
+        "Investeren",
+        "Hoe investeer je veilig?",
+        "Je begint met een kleine inzet. Pas als die iets oplevert, besluit je over de volgende stap."
+      ],
+      [
+        "Roadmap",
+        "Hoe maak je een roadmap als stap 2 nog onzeker is?",
+        "Je spreekt per fase af wanneer je doorgaat, en wat je doet als het tegenvalt."
+      ]
     ]
   },
   "prijs": {
@@ -29,16 +56,77 @@
   },
   "voor_wie": {
     "kop": "De training is voor wie over AI moet beslissen",
-    "tekst": ["Je zit in de directie of het MT, of je leidt een afdeling. Je organisatie probeert AI uit, en van jou wordt een keuze verwacht: waar zetten we op in, en waarop niet?", "Je hoeft niet te weten hoe AI technisch werkt. Je hebt wel ervaring met strategische vraagstukken en je kunt in de training over je eigen organisatie praten."]
+    "tekst": [
+      "Je zit in de directie of het MT, of je leidt een afdeling. Je organisatie probeert AI uit, en van jou wordt een keuze verwacht: waar zetten we op in, en waarop niet?",
+      "Je hoeft niet te weten hoe AI technisch werkt. Je hebt wel ervaring met strategische vraagstukken en je kunt in de training over je eigen organisatie praten."
+    ]
   },
-  "lesdagen": {
-    "kop": "Elke lesdag brengt je dichter bij een plan",
-    "intro": "Je werkt met AI, in duo's en met de hele groep. Aan het eind van elke dag vul je de dia's in die bij die dag horen.",
-    "dagen": [
-      ["Dag 1", "Richting", "Je toetst of je AI-vraag strategisch is. Daarna bouw je met AI een eigen adviesraad, die je antwoord van alle kanten bevraagt.", "Je vragenkaart, de aanleiding en je strategische doelen"],
-      ["Dag 2", "Veranderen en investeren", "Je vraagt geld voor je plan bij een investeringscomité van je groep. Daarna werk je met AI een businesscase en een experiment uit.", "Je eerste prioriteit, met een voorstel voor een experiment"],
-      ["Tussen dag 2 en 3", "Testen", "Je voert het experiment uit op je eigen werk. Vooraf ligt vast wanneer het geslaagd is.", "Een resultaat waarmee je kunt beslissen: doorgaan, aanpassen of stoppen"],
-      ["Dag 3", "Draagvlak en route", "Je bespreekt wat het experiment leerde. Met AI als scepticus oefen je het gesprek met mensen die twijfelen.", "Je roadmap voor jaar 1 en de rest van je tien dia's"]
+  "route": {
+    "kop": "Je weet bij elke stap waar je staat",
+    "intro": "Dit is de hele route. Je werkt met AI, in duo's en met de groep, en bouwt stap voor stap aan je tien dia's.",
+    "agent": "Gebruik je een AI-assistent? Geef hem dan",
+    "agent_link": "het programma als tekstbestand",
+    "stappen": [
+      {
+        "id": "gesprek",
+        "wanneer": "Voor dag 1",
+        "naam": "Gesprek vooraf",
+        "doen": "Je bespreekt in 30 minuten met de trainer welke AI-vraag je meeneemt.",
+        "klaar_als": "Je hebt één AI-vraag uit je organisatie opgeschreven.",
+        "extra": "gesprek"
+      },
+      {
+        "id": "voorbereiding",
+        "wanneer": "Voor dag 1",
+        "naam": "Voorbereiding",
+        "doen": "Je leest in het playbook de korte voorbereiding voor dag 1. Voor dag 2 en 3 staat er ook een klaar.",
+        "klaar_als": "Je hebt de voorbereiding voor dag 1 gelezen.",
+        "extra": "playbook"
+      },
+      {
+        "id": "dag-1",
+        "wanneer": "Dag 1",
+        "naam": "Richting",
+        "doen": "Je toetst of je AI-vraag strategisch is. Daarna bouw je met AI een eigen adviesraad, die je antwoord van alle kanten bevraagt.",
+        "klaar_als": "Je vragenkaart, de aanleiding en je strategische doelen zijn ingevuld."
+      },
+      {
+        "id": "dag-2",
+        "wanneer": "Dag 2",
+        "naam": "Veranderen en investeren",
+        "doen": "Je vraagt geld voor je plan bij een investeringscomité van je groep. Daarna werk je met AI een businesscase en een experiment uit.",
+        "klaar_als": "Je eerste prioriteit is ingevuld, met een voorstel voor een experiment."
+      },
+      {
+        "id": "experiment",
+        "wanneer": "Tussen dag 2 en 3",
+        "naam": "Testen",
+        "doen": "Je voert het experiment uit op je eigen werk. Vooraf ligt vast wanneer het geslaagd is.",
+        "klaar_als": "Je hebt een resultaat en besluit: doorgaan, aanpassen of stoppen."
+      },
+      {
+        "id": "dag-3",
+        "wanneer": "Dag 3",
+        "naam": "Draagvlak en route",
+        "doen": "Je bespreekt wat het experiment leerde. Met AI als scepticus oefen je het gesprek met mensen die twijfelen.",
+        "klaar_als": "Je roadmap voor jaar 1 en de andere dia's zijn ingevuld."
+      },
+      {
+        "id": "roadmap",
+        "wanneer": "Na dag 3",
+        "naam": "Eerste fase uitvoeren",
+        "doen": "Je begint in je organisatie met de eerste fase van je roadmap.",
+        "klaar_als": "Je kunt vertellen wat de eerste fase opleverde.",
+        "extra": "terugkomuur"
+      },
+      {
+        "id": "terugkomuur",
+        "wanneer": "90 dagen na dag 3",
+        "naam": "Terugkomuur",
+        "doen": "Je bespreekt online met je groep wat werkte en wat niet.",
+        "klaar_als": "Je hebt je volgende stap gekozen.",
+        "extra": "terugkomuur"
+      }
     ]
   },
   "extras": {
@@ -54,37 +142,87 @@
   "kijk_mee": {
     "kop": "Hiermee werk je tijdens de training",
     "beelden": [
-      ["kansenkaart", "Schema van een klachtenproces met de stappen waarbij AI kan helpen", "Op de kansenkaart zie je waar AI in een proces kan helpen, en waar een mens beslist."],
-      ["groeimodel", "Drie treden: Ask, Assist en Automate, met per trede de verdeling tussen AI en mens", "Met het groeimodel bepaal je hoeveel je de AI zelf laat doen."],
-      ["vraagtoets", "Tabel met drie criteria voor een strategische AI-vraag, elk met een score van 0 tot 2", "Met de vraagtoets controleer je of je AI-vraag over de koers gaat."]
+      [
+        "kansenkaart",
+        "Schema van een klachtenproces met de stappen waarbij AI kan helpen",
+        "Op de kansenkaart zie je waar AI in een proces kan helpen, en waar een mens beslist."
+      ],
+      [
+        "groeimodel",
+        "Drie treden: Ask, Assist en Automate, met per trede de verdeling tussen AI en mens",
+        "Met het groeimodel bepaal je hoeveel je de AI zelf laat doen."
+      ],
+      [
+        "vraagtoets",
+        "Tabel met drie criteria voor een strategische AI-vraag, elk met een score van 0 tot 2",
+        "Met de vraagtoets controleer je of je AI-vraag over de koers gaat."
+      ]
     ],
     "bij": "Echt lesmateriaal. De voorbeelden gaan over een verzonnen bedrijf."
   },
   "trainer": {
     "kop": "Je krijgt les van Witek ten Hove",
-    "tekst": ["Witek is eigenaar van Business Data Solutions en docent en onderzoeker aan de Hogeschool van Arnhem en Nijmegen. Hij geeft sinds 2007 les en bouwt zelf software met AI.", "Hij heeft deze training ontworpen en geeft hem zelf."]
+    "tekst": [
+      "Witek is eigenaar van Business Data Solutions en docent en onderzoeker aan de Hogeschool van Arnhem en Nijmegen. Hij geeft sinds 2007 les en bouwt zelf software met AI.",
+      "Hij heeft deze training ontworpen en geeft hem zelf."
+    ]
   },
-  "ervaringen": {"kop": "Deelnemers geven de training een 8,7"},
+  "ervaringen": {
+    "kop": "Deelnemers geven de training een 8,7"
+  },
   "data": {
     "kop": "Dit zit in de prijs",
-    "inbegrepen": ["Drie lesdagen met de trainer", "Al het lesmateriaal", "De locatie, als je alleen komt"],
+    "inbegrepen": [
+      "Drie lesdagen met de trainer",
+      "Al het lesmateriaal",
+      "De locatie, als je alleen komt"
+    ],
     "team": "Kom je met je team, dan geven we de training op jullie eigen locatie."
   },
   "team": {
     "kop": "Met je team werk je aan één gezamenlijke koers",
-    "tekst": ["De training komt naar jullie toe. Iedereen werkt aan vragen uit dezelfde organisatie, dus de keuzes die je maakt, kun je de volgende dag samen gebruiken.", "De data kiezen we in overleg."]
+    "tekst": [
+      "De training komt naar jullie toe. Iedereen werkt aan vragen uit dezelfde organisatie, dus de keuzes die je maakt, kun je de volgende dag samen gebruiken.",
+      "De data kiezen we in overleg."
+    ]
   },
   "vragen": {
     "kop": "Vragen over de training",
     "lijst": [
-      {"v": "Voor wie is de training?", "a": "AI voor managers is voor directieleden, MT-leden en managers die moeten beslissen over de inzet van AI. Je kunt alleen komen of met je team."},
-      {"v": "Heb ik technische kennis nodig?", "a": "Nee. Voor AI voor managers heb je geen technische kennis van AI nodig. Ervaring met strategische vraagstukken helpt wel, want je werkt aan een vraag uit je eigen organisatie."},
-      {"v": "Wat heb ik na dag 3 in handen?", "a": "Na AI voor managers heb je een concept van je AI-strategie in tien dia's. Daarin staan je doelen, een eerste prioriteit die je hebt getest, en een roadmap voor jaar 1. Je organisatie neemt daarna zelf het besluit."},
-      {"v": "Wat kost het en wat zit erin?", "a": "AI voor managers kost {persoon} per persoon. Een team tot en met {team_max} personen betaalt {team}. Inbegrepen: {inbegrepen}."},
-      {"v": "Kan ik met mijn team komen?", "a": "Ja. AI voor managers is er ook voor teams tot en met {team_max} personen. De training is dan op jullie eigen locatie, en de data kiezen we samen."},
-      {"v": "Hoe bereid ik me voor?", "a": "Voor AI voor managers kies je vooraf één AI-vraag uit je organisatie. Bij elke lesdag hoort een korte voorbereiding uit het playbook. Tussen dag 2 en dag 3 voer je een klein experiment uit.", "extra": "playbook"},
-      {"v": "Wat gebeurt er met mijn gegevens in Gemini?", "a": null, "extra": "gemini"},
-      {"v": "Wat als de training niet doorgaat?", "a": null}
+      {
+        "v": "Voor wie is de training?",
+        "a": "AI voor managers is voor directieleden, MT-leden en managers die moeten beslissen over de inzet van AI. Je kunt alleen komen of met je team."
+      },
+      {
+        "v": "Heb ik technische kennis nodig?",
+        "a": "Nee. Voor AI voor managers heb je geen technische kennis van AI nodig. Ervaring met strategische vraagstukken helpt wel, want je werkt aan een vraag uit je eigen organisatie."
+      },
+      {
+        "v": "Wat heb ik na dag 3 in handen?",
+        "a": "Na AI voor managers heb je een concept van je AI-strategie in tien dia's. Daarin staan je doelen, een eerste prioriteit die je hebt getest, en een roadmap voor jaar 1. Je organisatie neemt daarna zelf het besluit."
+      },
+      {
+        "v": "Wat kost het en wat zit erin?",
+        "a": "AI voor managers kost {persoon} per persoon. Een team tot en met {team_max} personen betaalt {team}. Inbegrepen: {inbegrepen}."
+      },
+      {
+        "v": "Kan ik met mijn team komen?",
+        "a": "Ja. AI voor managers is er ook voor teams tot en met {team_max} personen. De training is dan op jullie eigen locatie, en de data kiezen we samen."
+      },
+      {
+        "v": "Hoe bereid ik me voor?",
+        "a": "Voor AI voor managers kies je vooraf één AI-vraag uit je organisatie. Bij elke lesdag hoort een korte voorbereiding uit het playbook. Tussen dag 2 en dag 3 voer je een klein experiment uit.",
+        "extra": "playbook"
+      },
+      {
+        "v": "Wat gebeurt er met mijn gegevens in Gemini?",
+        "a": null,
+        "extra": "gemini"
+      },
+      {
+        "v": "Wat als de training niet doorgaat?",
+        "a": null
+      }
     ]
   },
   "aanvraag": {

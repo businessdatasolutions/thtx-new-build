@@ -4,6 +4,7 @@ from html import escape
 
 from thtx.feiten import datum, extras, komende, prijsregel
 from thtx.omhulsel import formulier
+from thtx.route import stappen
 
 KNOP = '<a class="knop" href="#aanvraag">Vraag de training aan</a>'
 
@@ -69,10 +70,10 @@ def training(f: dict, t: dict, vandaag: date) -> str:
 <div><p class="stil">Met je team</p><p class="groot">{team}</p><p>voor een team tot en met {f["team_max"]} personen</p></div>
 <div><p class="stil">Eerstvolgende training</p>{_data(f, t, vandaag)}</div></div>'''))
     s.append(_sectie("voor-wie", t["voor_wie"]["kop"], _alineas(t["voor_wie"]["tekst"])))
-    d = t["lesdagen"]
-    s.append(_sectie("lesdagen", d["kop"], f'<p>{e(d["intro"])}</p><ol class="dagen">' + "".join(
-        f'<li><p class="stil">{e(a)}</p><div><h3>{e(b)}</h3><p>{e(c)}</p></div><div><p class="stil">Dit maak je</p><p>{e(m)}</p></div></li>'
-        for a, b, c, m in d["dagen"]) + "</ol>"))
+    r = t["route"]
+    s.append(_sectie("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p><ol class="dagen">' + "".join(
+        f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p></div><div><p class="stil">Klaar als</p><p>{e(i["klaar_als"])}</p></div></li>'
+        for i in stappen(f, t)) + f'</ol><p>{e(r["agent"])} <a href="programma.md">{e(r["agent_link"])}</a>.</p>'))
     if klaar:
         x = t["extras"]
         s.append(_sectie("extras", x["kop"], f'<p>{e(x["intro"])}</p><dl class="extras">' + "".join(
@@ -88,7 +89,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     inb = _inbegrepen(f, t)
     s.append(_sectie("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(r)}</li>" for r in inb) + f'</ul><p>{e(t["data"]["team"])}</p>'))
     s.append(_sectie("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'))
-    vul = {"persoon": persoon, "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(r[0].lower() + r[1:] if r.split()[0] != "Google" else r for r in inb)}
+    vul = {"persoon": persoon, "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
     s.append(_sectie("vragen", t["vragen"]["kop"], '<div class="vragen">' + "".join(
         f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
         if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"))
