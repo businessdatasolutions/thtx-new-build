@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 SLEUTELS = ("naam url duur groep_min groep_max team_max taal vorm tijden voorkennis voorbereiding prijs_persoon prijs_team "
-            "btw cijfer cijfer_aantal cijfer_periode startdata extras trainer mail").split()
+            "btw cijfer quotes quote_van startdata extras trainer mail").split()
 BTW = ("onbekend", "vrijgesteld", "21")
 MAANDEN = "januari februari maart april mei juni juli augustus september oktober november december".split()
 

@@ -14,8 +14,11 @@
   "prijs_team": 15900,
   "btw": "onbekend",
   "cijfer": "8,7",
-  "cijfer_aantal": 3,
-  "cijfer_periode": "najaar 2026",
+  "quotes": [
+    "Super actueel onderwerp op mijn werk. Kan eigenlijk het geleerde meteen toepassen.",
+    "Kundig persoon, zeer ervaren, van veel markten thuis en een inspiratie."
+  ],
+  "quote_van": "Deelnemer, december 2026",
   "startdata": [],
   "extras": [
     {"id": "gesprek", "naam": "Gesprek vooraf", "duur": "30 minuten", "klaar": false},
