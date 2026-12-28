@@ -17,7 +17,7 @@ figcaption{margin-top:12px}
 .merk{display:flex;align-items:center;gap:8px;text-decoration:none;line-height:1.15;white-space:nowrap}
 .merk svg{height:72px;width:auto}.merk b{display:block;font-size:1.75rem;line-height:1;letter-spacing:-.02em;margin-bottom:5px}.merk small{display:block;font-size:.95rem;color:var(--text-secondary)}
 .belofte{margin:0 auto 0 0;padding-left:24px;border-left:2px solid var(--border-strong);font-size:1.25rem;line-height:1.15;color:var(--text-secondary);white-space:nowrap}
-nav{display:flex;flex-wrap:wrap;gap:8px 28px}.kop nav a{text-decoration:none;padding-block:8px}.kop nav a:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 
 .opening{padding-block:44px 64px}.opening.lees h2{font-size:1.5rem;margin-top:36px}
 /* Eerste scherm van home: kop op licht, uitleg op zwart, de foto loopt over beide vlakken. */
@@ -38,7 +38,8 @@ nav{display:flex;flex-wrap:wrap;gap:8px 28px}.kop nav a{text-decoration:none;pad
 .deck li{counter-increment:d;padding:7px 12px 7px 40px;position:relative}.deck li::before{content:counter(d);position:absolute;left:14px;color:var(--text-secondary)}.deck .nu{background:var(--bg-page)}
 .dia{padding:28px 26px}.dia-kop{border-bottom:2px solid var(--supporting);padding-bottom:10px;margin-bottom:18px}.dia .stil{margin:22px 0 2px}
 .feiten{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 32px;margin:44px 0 0;border-top:1px solid var(--supporting);padding-top:18px}
-.feiten dt{color:var(--text-secondary)}dd{margin:0}.staand{grid-template-columns:1fr;margin:0}
+.feiten dt{color:var(--text-secondary)}dd{margin:0}
+.held+section .breed{border-top:0;padding-top:0}
 
 section{padding-block:64px}
 section .breed{border-top:1px solid var(--border-strong);padding-top:40px;max-width:1116px;padding-inline:0}
@@ -72,9 +73,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}le
 .voet .breed{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}.voet p{margin:0}
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
-@media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten:not(.staand){grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
+@media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten{grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
 @media(max-width:940px){.held h1{padding-block:20px 0}.held img{position:static;display:block;width:min(15rem,70%);margin:12px auto 0}.donker{padding-block:26px 32px}.donker .intro{max-width:32em;margin-bottom:22px}.zin{max-width:none}}
 @media(max-width:600px){.kop .breed{padding-block:14px;gap:12px}.merk{gap:5px}.merk svg{height:60px}.merk b{font-size:1.4rem}.merk small{font-size:.8rem}.belofte{padding-left:12px;font-size:.9375rem}}
 @media(max-width:600px){#voor-wie .breed{display:block}#voor-wie img{width:min(15rem,70%);margin:20px auto 0}}
 @media(max-width:374px){.merk small{display:none}.merk b{margin:0}}
-@media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.kop nav a:last-child{display:none}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}
+@media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}

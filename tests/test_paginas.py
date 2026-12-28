@@ -86,7 +86,7 @@ def test_home_toont_de_foto_tussen_kop_en_uitleg():
     from thtx.feiten import laad
     from thtx.paginas import home
     hier = Path(__file__).parent.parent
-    h = home(laad(hier / "gegevens/ai-voor-managers.json"), json.loads((hier / "tekst/home.json").read_text()))
+    h = home(laad(hier / "gegevens/ai-voor-managers.json"), *(json.loads((hier / f"tekst/{n}.json").read_text()) for n in ("home", "ai-voor-managers")))
     assert h.index("<h1>") < h.index('src="beeld/jasje-donker.webp"') < h.index('class="intro"') < h.index('class="knop"')
     assert 'width="900" height="1200" alt=""' in h and "lazy" not in h
     assert h.count('class="knop"') == 1  # één gele knop
@@ -98,6 +98,7 @@ def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
         kop = (uit / pad).read_text().split('<header class="kop">')[1].split("</header>")[0]
         assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training Business Excellence")
         assert '<p class="belofte" lang="en">' in kop
+        assert "<nav" not in kop and kop.count("<a ") == 1  # alleen het logo, geen menu
 
 
 def test_home_heeft_belofte_tussen_kop_en_uitleg(gebouwd):
@@ -107,7 +108,15 @@ def test_home_heeft_belofte_tussen_kop_en_uitleg(gebouwd):
 
 def test_home_gaat_alleen_over_de_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    assert "laten bouwen" not in h and h.count("<section") == 1
+    assert "laten bouwen" not in h and h.count("<section") == 2
+
+
+def test_home_zegt_wat_het_is_en_toont_resultaat_en_bewijs(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    assert '<p class="intro">Een training van drie dagen voor directie, MT en managers.</p>' in h
+    training, bewijs = h.split('<section id="training"')[1].split("</section>")[0], h.split('<section id="ervaringen"')[1].split("</section>")[0]
+    assert 'class="deck"' in training and "ingevuld voor een verzonnen bedrijf" in training
+    assert "Deelnemers geven de training een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
 
 
 def test_training_toont_foto_bij_voor_wie(gebouwd):

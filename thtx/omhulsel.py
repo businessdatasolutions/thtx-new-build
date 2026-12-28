@@ -37,7 +37,6 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
     los = pad == "404.html"
     w = "/" if los else "../" * pad.count("/")
     thuis = w or "./"
-    training = f"{w}ai-voor-managers/"
     robots = "" if live and not los else '<meta name="robots" content="noindex">\n'
     vast = "" if los else (
         f'<link rel="canonical" href="{ADRES}{pad}">\n<meta property="og:url" content="{ADRES}{pad}">\n'
@@ -64,7 +63,6 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
 <header class="kop"><div class="breed">
 <a class="merk" href="{thuis}">{TOREN}<span><b>THTX</b> <small>door Business <br>Data Solutions</small></span></a>
 <p class="belofte" lang="en">Training <br>Business <br>Excellence</p>
-<nav aria-label="Hoofdmenu"><a href="{training}">Training</a><a href="{training}#team">Voor teams</a></nav>
 </div></header>
 <main id="inhoud">
 {inhoud}

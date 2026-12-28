@@ -56,7 +56,7 @@ def test_goede_livesite(livesite):
     (T, "<h1>AI voor managers:", "<h1>AI:", "AI voor managers ontbreekt in <h1>"),
     (T, "<title>AI voor managers: training AI-strategie", "<title>AI voor managers: training", "AI-strategie ontbreekt in de titel"),
     ("privacy/index.html", 'canonical" href="https://thtx.nl/', 'canonical" href="https://x.github.io/', "canonical"),
-    ("privacy/index.html", 'href="../ai-voor-managers/">Terug', 'href="../bestaat-niet/">Terug', "dode link ../bestaat-niet/"),
+    ("privacy/index.html", 'href="../privacy/"', 'href="../bestaat-niet/"', "dode link ../bestaat-niet/"),
     (T, 'href="#aanvraag"', 'href="#weg"', "dood anker #weg"),
     (T, "Nee. Voor AI voor managers heb", "Nee. Hiervoor heb", "noemt AI voor managers niet"),
     (T, "Nee. Voor AI", "Nee. " + "woord " * 60 + "Voor AI", "langer dan 60 woorden"),

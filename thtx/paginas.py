@@ -30,18 +30,30 @@ def _inbegrepen(f: dict, t: dict) -> list[str]:
     return t["data"]["inbegrepen"] + [f"{x['naam']} ({x['duur'][0].lower() + x['duur'][1:]})" for x in extras(f)]
 
 
-def _eerste_scherm(f: dict, t: dict) -> str:
+def _dia(t: dict) -> str:
     d = t["dia"]
     rijen = "".join(f'<li{" class=nu" if i == d["nu"] else ""}>{e(n)}</li>' for i, n in enumerate(d["lijst"], 1))
+    return f'''<figure><div class="deck"><ol>{rijen}</ol><div class="dia"><p class="dia-kop">{e(d["lijst"][d["nu"] - 1])}</p><p>{e(d["tekst"])}</p><p class="stil">Waarom eerst?</p><p>{e(d["waarom"])}</p></div></div>
+<figcaption>{e(d["bij"])}</figcaption></figure>'''
+
+
+def _feiten(f: dict) -> str:
     feiten = [("Duur", f"{f['duur']}, {f['vorm'].lower()}"), ("Voorkennis", "Geen technische kennis nodig"),
               ("Alleen", prijsregel(f["prijs_persoon"], f["btw"], " per persoon")),
               ("Met je team", f"{prijsregel(f['prijs_team'], f['btw'])}, tot en met {f['team_max']} personen")]
+    return f'''<dl class="feiten">{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in feiten)}</dl>'''
+
+
+def _quotes(f: dict, quotes: list[str]) -> str:
+    return '<figure class="quotes"><blockquote>' + "".join(f"<p>“{e(q)}”</p>" for q in quotes) + f'</blockquote><figcaption>{e(f["quote_van"])}</figcaption></figure>'
+
+
+def _eerste_scherm(f: dict, t: dict) -> str:
     return f'''<div class="opening breed"><div class="twee">
 <div><p class="stil">{e(t["voor"])}</p><h1>{e(t["kop"])}</h1><p class="intro">{e(t["intro"])}</p>
 <div class="actie">{KNOP}<p class="cijfer"><span>{f["cijfer"]}</span><span>gaven deelnemers<br>aan de training</span></p></div></div>
-<figure><div class="deck"><ol>{rijen}</ol><div class="dia"><p class="dia-kop">{e(d["lijst"][d["nu"] - 1])}</p><p>{e(d["tekst"])}</p><p class="stil">Waarom eerst?</p><p>{e(d["waarom"])}</p></div></div>
-<figcaption>{e(d["bij"])}</figcaption></figure></div>
-<dl class="feiten">{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in feiten)}</dl></div>
+{_dia(t)}</div>
+{_feiten(f)}</div>
 '''
 
 
@@ -84,8 +96,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
         for n, alt, b in k["beelden"]) + f'</div><p class="stil">{e(k["bij"])}</p>'))
     s.append(_sectie("trainer", t["trainer"]["kop"], _alineas(t["trainer"]["tekst"])))
     # Beide quotes horen bij dezelfde deelnemer en staan daarom in één blok met één afzender.
-    s.append(_sectie("ervaringen", t["ervaringen"]["kop"], '<figure class="quotes"><blockquote>' + "".join(
-        f"<p>“{e(q)}”</p>" for q in f["quotes"]) + f'</blockquote><figcaption>{e(f["quote_van"])}</figcaption></figure>'))
+    s.append(_sectie("ervaringen", t["ervaringen"]["kop"], _quotes(f, f["quotes"])))
     inb = _inbegrepen(f, t)
     s.append(_sectie("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(r)}</li>" for r in inb) + f'</ul><p>{e(t["data"]["team"])}</p>'))
     s.append(_sectie("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'))
@@ -98,14 +109,14 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     return "".join(s)
 
 
-def home(f: dict, t: dict) -> str:
+def home(f: dict, t: dict, training: dict) -> str:
     return f'''<div class="held"><div class="breed"><h1>{e(t["kop"])}</h1><img src="beeld/jasje-donker.webp" width="900" height="1200" alt="" fetchpriority="high"></div>
 <div class="donker"><div class="breed"><p class="zin">{e(t["belofte"])}</p><p class="intro">{e(t["intro"])}</p><a class="knop" href="ai-voor-managers/">{e(t["knop"])}</a></div></div></div>
-<section id="training" aria-labelledby="k-training"><div class="breed twee"><div><h2 id="k-training">{e(t["training_kop"])}</h2><p>{e(t["training"])}</p>
+<section id="training" aria-labelledby="k-training"><div class="breed"><div class="twee"><div><h2 id="k-training">{e(t["training_kop"])}</h2><p>{e(t["training"])}</p>
 <p><a href="ai-voor-managers/">{e(t["knop"])}</a></p></div>
-<dl class="feiten staand"><div><dt>Duur</dt><dd>{f["duur"]}, {f["vorm"].lower()}</dd></div><div><dt>Alleen</dt><dd>{prijsregel(f["prijs_persoon"], f["btw"], " per persoon")}</dd></div>
-<div><dt>Met je team</dt><dd>{prijsregel(f["prijs_team"], f["btw"])}, tot en met {f["team_max"]} personen</dd></div></dl></div></section>
-'''
+{_dia(training)}</div>
+{_feiten(f)}</div></section>
+{_sectie("ervaringen", training["ervaringen"]["kop"], _quotes(f, f["quotes"][:1]))}'''
 
 
 def privacy(f: dict, t: dict) -> str:

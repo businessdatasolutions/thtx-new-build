@@ -29,7 +29,7 @@ def bouw(uit: Path, live: bool, vandaag: date, f: dict | None = None) -> list[st
     for los in ("shared.css", "site.css", "formulier.js"):
         shutil.copy(HIER / "bron" / los, uit)
     shutil.copytree(HIER / "bron/beeld", uit / "beeld")
-    paginas = {"": ("home", th, home(f, th)), "ai-voor-managers/": ("training", tt, training(f, tt, vandaag)), "privacy/": ("privacy", tp, privacy(f, tp))}
+    paginas = {"": ("home", th, home(f, th, tt)), "ai-voor-managers/": ("training", tt, training(f, tt, vandaag)), "privacy/": ("privacy", tp, privacy(f, tp))}
     for pad, (soort, t, inhoud) in paginas.items():
         (uit / pad).mkdir(exist_ok=True)
         (uit / pad / "index.html").write_text(omhulsel(t["titel"], t["omschrijving"], pad, inhoud, schema(f, soort, vandaag, stappen(f, tt)), live, t["gewijzigd"]))
