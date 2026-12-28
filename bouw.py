@@ -24,8 +24,8 @@ def bouw(uit: Path, live: bool, vandaag: date, f: dict | None = None) -> list[st
         raise SystemExit("De site kan nog niet live:\n- " + "\n- ".join(fouten))
     shutil.rmtree(uit, ignore_errors=True)
     uit.mkdir(parents=True)
-    for css in ("shared.css", "site.css"):
-        shutil.copy(HIER / "bron" / css, uit)
+    for los in ("shared.css", "site.css", "formulier.js"):
+        shutil.copy(HIER / "bron" / los, uit)
     shutil.copytree(HIER / "bron/beeld", uit / "beeld")
     paginas = {"": ("home", th, home(f, th)), "ai-voor-managers/": ("training", tt, training(f, tt, vandaag)), "privacy/": ("privacy", tp, privacy(f, tp))}
     for pad, (soort, t, inhoud) in paginas.items():

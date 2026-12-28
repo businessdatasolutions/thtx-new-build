@@ -48,9 +48,20 @@ ol.dagen{list-style:none;margin:28px 0 0;padding:0}
 .vragen{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}.vragen h3{margin-bottom:6px}
 .startdata{list-style:none;padding:0}
 
+.aanvraag{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;max-width:46rem;margin-top:24px}.aanvraag[hidden]{display:none}.aanvraag p{margin:0}
+.aanvraag fieldset,.aanvraag .ruim,.aanvraag .aantal{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}legend{padding:0;margin-bottom:8px}fieldset input{width:1.2em;height:1.2em;accent-color:var(--supporting);vertical-align:-.2em;margin:0 6px 0 0}fieldset label{padding-block:6px}
+.aanvraag p>input,.aanvraag textarea,.aanvraag select{display:block;width:100%;min-height:3rem;margin-top:6px;padding:.65rem .8rem;font:inherit;color:inherit;background:var(--bg-page);border:1px solid var(--supporting);border-radius:var(--radius-sm)}
+.aanvraag textarea{resize:vertical}.aanvraag .aantal input{max-width:8rem}
+:is(input,textarea,select):focus-visible{outline:3px solid var(--supporting);outline-offset:2px}
+.aanvraag:not(:has([value=team]:checked)) .aantal{display:none}
+.val{position:absolute;left:-9999px}.knop:disabled{opacity:.6}.knop{font-family:inherit;font-size:inherit;cursor:pointer}
+.fout:not(:empty){margin:14px 0;padding-left:12px;border-left:3px solid var(--supporting)}.ruim .stil{margin-top:14px}
+.dank{font-size:1.5rem;line-height:1.35}
+
 .voet{border-top:1px solid var(--border-strong);margin-top:32px;padding-block:28px 40px}
 .voet .breed{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}.voet p{margin:0}
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
 @media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten:not(.staand){grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
-@media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.kop nav a:last-child{display:none}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}
+@media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.kop nav a:last-child{display:none}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}

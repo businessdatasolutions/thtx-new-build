@@ -6,7 +6,29 @@ from thtx.feiten import datum
 from thtx.schema import ADRES
 
 TOREN = '<svg class="toren" viewBox="7.5 0 24.5 29" aria-hidden="true"><g fill="currentColor"><path d="M9 29 11 10h6l2 19zM8 8.5h12L19 10H9zM11 5h6v3.5h-6z"/><path d="M10.5 5Q10.5 1.5 14 1.5T17.5 5zM13.5 0h1v1.8h-1z"/></g><path fill="var(--primary)" d="M13 6h2v2h-2z"/><path fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m21 4 5 3-5 3m5-6 5 3-5 3"/></svg>'
+FORMSPREE = "https://formspree.io/f/xqkyqoez"  # tijdelijk: het formulier van businessdatasolutions.nl
 MAIL = "witek@businessdatasolutions.nl"
+
+
+def formulier(f: dict, heeft_datum: bool) -> str:
+    """De aanvraag. Zonder script stuurt de browser hem gewoon naar Formspree, met script blijft de bezoeker op de pagina."""
+    mx = f["team_max"]
+    fout = f"Versturen lukte niet. Je tekst staat er nog. Probeer het opnieuw of mail naar {MAIL}."
+    dank = "Bedankt voor je aanvraag. Je krijgt een antwoord per e-mail." + ("" if heeft_datum else " Je hoort als eerste wanneer de training begint.")
+    via = "".join(f"<option>{k}</option>" for k in ("Google", "Een AI-assistent", "LinkedIn", "Via iemand", "Anders"))
+    return f'''<form class="aanvraag" action="{FORMSPREE}" method="post" aria-labelledby="k-aanvraag" data-max="{mx}" data-fout="{fout}">
+<fieldset><legend>Met wie kom je?</legend><label><input type="radio" name="wie" value="alleen" checked> Ik kom alleen</label><label><input type="radio" name="wie" value="team"> Ik kom met mijn team</label></fieldset>
+<p class="aantal"><label for="f-aantal">Met hoeveel personen? (2 tot en met {mx})</label><input id="f-aantal" name="aantal" type="number" inputmode="numeric"></p>
+<p><label for="f-naam">Je naam</label><input id="f-naam" name="name" autocomplete="name" maxlength="100" required></p>
+<p><label for="f-mail">Je e-mailadres</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="200" required></p>
+<p><label for="f-org">Je organisatie (mag leeg blijven)</label><input id="f-org" name="organisatie" autocomplete="organization" maxlength="200"></p>
+<p class="ruim"><label for="f-bericht">Welke AI-vraag speelt er? (mag leeg blijven)</label><textarea id="f-bericht" name="message" rows="4" maxlength="5000"></textarea></p>
+<p><label for="f-via">Hoe vond je ons? (mag leeg blijven)</label><select id="f-via" name="gevonden_via"><option value="">Kies een antwoord</option>{via}</select></p>
+<input type="hidden" name="_subject" value="Aanvraag {f["naam"]}">
+<p class="val" aria-hidden="true"><label>Laat leeg <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<div class="ruim"><button class="knop" type="submit">Verstuur je aanvraag</button><p class="fout" role="alert"></p>
+<p class="stil">We gebruiken je gegevens om je te antwoorden. Lees de <a href="../privacy/">privacyverklaring</a>.</p></div></form>
+<p class="dank" tabindex="-1" hidden>{dank}</p>'''
 
 
 def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[dict], live: bool, gewijzigd: str) -> str:
@@ -24,6 +46,7 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
         f'<meta name="twitter:card" content="summary_large_image">\n')
     graaf = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False).replace("<", "\\u003c")
     ld = f'<script type="application/ld+json">{graaf}</script>\n' if schema else ""
+    script = f'<script src="{w}formulier.js" defer></script>\n' if "<form" in inhoud else ""
     return f"""<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -34,7 +57,7 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
 {robots}{vast}<link rel="icon" href="{w}beeld/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{w}shared.css">
 <link rel="stylesheet" href="{w}site.css">
-{ld}</head>
+{ld}{script}</head>
 <body>
 <a class="sla-over" href="#inhoud">Naar de inhoud</a>
 <header class="kop"><div class="breed">

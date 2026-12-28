@@ -1,0 +1,131 @@
+"""De aanvraag in een echte browser. Formspree is nagebootst: er gaat niets naar buiten."""
+import json
+from datetime import date
+from pathlib import Path
+from urllib.parse import parse_qs
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+import bouw
+
+FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
+
+
+@pytest.fixture(scope="module")
+def adres(tmp_path_factory):
+    uit = tmp_path_factory.mktemp("uit")
+    bouw.bouw(uit, live=False, vandaag=date(2027, 1, 1), f=json.loads(FEITEN.read_text()))
+    return (uit / "ai-voor-managers/index.html").as_uri()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel="chrome")
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def open_pagina(browser, adres):
+    contexten = []
+
+    def maak(status=200, js=True):
+        c = browser.new_context(java_script_enabled=js)
+        contexten.append(c)
+        g, verzoeken = c.new_page(), []
+
+        def antwoord(route):
+            verzoeken.append(route.request)
+            route.fulfill(status=status, content_type="text/html", body="ok", headers={"Access-Control-Allow-Origin": "*"})
+        g.route("https://formspree.io/**", antwoord)
+        g.goto(adres)
+        return g, verzoeken
+    yield maak
+    for c in contexten:
+        c.close()
+
+
+def vul(g):
+    g.fill("[name=name]", "Test Persoon")
+    g.fill("[name=email]", "test@example.org")
+    g.fill("[name=organisatie]", "Voorbeeld BV")
+    g.fill("[name=message]", "Een AI-vraag")
+    g.select_option("[name=gevonden_via]", "Een AI-assistent")
+
+
+def veld(verzoek, naam):
+    """Waarde van een veld uit een multipart-verzoek."""
+    return verzoek.post_data.split(f'name="{naam}"')[1].split("\r\n\r\n", 1)[1].split("\r\n--", 1)[0]
+
+
+def test_alleen(open_pagina):
+    g, verzoeken = open_pagina()
+    assert not g.is_visible("[name=aantal]")
+    vul(g)
+    g.click("form button")
+    g.wait_for_selector(".dank:not([hidden])")
+    assert g.evaluate("document.activeElement.className") == "dank"
+    assert veld(verzoeken[0], "wie") == "alleen" and veld(verzoeken[0], "_subject") == "Aanvraag AI voor managers"
+
+
+def test_team(open_pagina):
+    g, verzoeken = open_pagina(js=False)
+    g.check("[value=team]")
+    assert g.is_visible("[name=aantal]")
+    g, verzoeken = open_pagina()
+    vul(g)
+    g.check("[value=team]")
+    for fout in ("", "1", "9"):
+        g.fill("[name=aantal]", fout)
+        g.click("form button")
+        assert "2 tot en met 8" in g.inner_text(".fout") and not verzoeken
+        assert g.evaluate("document.activeElement.name") == "aantal"
+    g.fill("[name=aantal]", "8")
+    g.click("form button")
+    g.wait_for_selector(".dank:not([hidden])")
+    assert veld(verzoeken[0], "aantal") == "8"
+
+
+def test_wissel_team_naar_alleen(open_pagina):
+    g, verzoeken = open_pagina()
+    vul(g)
+    g.check("[value=team]")
+    g.fill("[name=aantal]", "99")
+    g.check("[value=alleen]")
+    g.click("form button")
+    g.wait_for_selector(".dank:not([hidden])")
+    assert veld(verzoeken[0], "aantal") == ""
+
+
+def test_fout(open_pagina):
+    g, _ = open_pagina(status=500)
+    vul(g)
+    g.click("form button")
+    g.wait_for_function("document.querySelector('.fout').textContent")
+    assert "witek@businessdatasolutions.nl" in g.inner_text(".fout")
+    assert g.input_value("[name=message]") == "Een AI-vraag" and g.is_enabled("form button")
+    assert g.inner_text("form button") == "Verstuur je aanvraag"
+
+
+@pytest.mark.parametrize("wie", ["alleen", "team"])
+def test_zonder_javascript(open_pagina, wie):
+    g, verzoeken = open_pagina(js=False)
+    vul(g)
+    g.check(f"[value={wie}]")
+    if wie == "team":
+        g.fill("[name=aantal]", "5")
+    g.click("form button")
+    g.wait_for_url("https://formspree.io/**")
+    velden = parse_qs(verzoeken[0].post_data, keep_blank_values=True)
+    assert verzoeken[0].method == "POST" and velden["wie"] == [wie] and velden["aantal"] == ["5" if wie == "team" else ""]
+    assert set(velden) == {"wie", "aantal", "name", "email", "organisatie", "message", "gevonden_via", "_gotcha", "_subject"}
+
+
+def test_dubbelklik(open_pagina):
+    g, verzoeken = open_pagina()
+    vul(g)
+    g.dblclick("form button")
+    g.wait_for_selector(".dank:not([hidden])")
+    assert len(verzoeken) == 1

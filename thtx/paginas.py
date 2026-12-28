@@ -3,7 +3,7 @@ from datetime import date
 from html import escape
 
 from thtx.feiten import datum, extras, komende, prijsregel
-from thtx.omhulsel import MAIL
+from thtx.omhulsel import formulier
 
 KNOP = '<a class="knop" href="#aanvraag">Vraag de training aan</a>'
 
@@ -93,7 +93,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
         f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
         if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"))
     a = t["aanvraag"]
-    s.append(_sectie("aanvraag", a["kop"], f'<p>{e(a["tekst"])}</p><p>Mail naar <a href="mailto:{MAIL}">{MAIL}</a>.</p>'))
+    s.append(_sectie("aanvraag", a["kop"], f'<p>{e(a["tekst"])}</p>{formulier(f, bool(komende(f["startdata"], vandaag)))}'))
     return "".join(s)
 
 
