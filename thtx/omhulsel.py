@@ -62,7 +62,8 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
 <body>
 <a class="sla-over" href="#inhoud">Naar de inhoud</a>
 <header class="kop"><div class="breed">
-<a class="merk" href="{thuis}">{TOREN}<span><b>THTX</b><small>van Business Data Solutions</small></span></a>
+<a class="merk" href="{thuis}">{TOREN}<span><b>THTX</b> <small>door Business <br>Data Solutions</small></span></a>
+<p class="belofte" lang="en">Training <br>in <br>Excellence</p>
 <nav aria-label="Hoofdmenu"><a href="{training}">Training</a><a href="{training}#team">Voor teams</a></nav>
 </div></header>
 <main id="inhoud">

@@ -77,3 +77,29 @@ def test_noindex_alleen_buiten_live(f, gebouwd, tmp_path_factory, monkeypatch):
     live = tmp_path_factory.mktemp("live")
     bouw.bouw(live, live=True, vandaag=date(2027, 1, 1), f=klaar(f, "21"))
     assert "noindex" not in (live / "index.html").read_text()
+
+
+def test_home_toont_de_foto_tussen_kop_en_uitleg():
+    import json
+    from pathlib import Path
+
+    from thtx.feiten import laad
+    from thtx.paginas import home
+    hier = Path(__file__).parent.parent
+    h = home(laad(hier / "gegevens/ai-voor-managers.json"), json.loads((hier / "tekst/home.json").read_text()))
+    assert h.index("<h1>") < h.index('src="beeld/jasje-donker.webp"') < h.index('class="intro"') < h.index('class="knop"')
+    assert 'width="900" height="1200" alt=""' in h and "lazy" not in h
+    assert h.count('class="knop"') == 1  # één gele knop
+
+
+def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
+    uit, _ = gebouwd
+    for pad in ("index.html", "ai-voor-managers/index.html", "privacy/index.html", "404.html"):
+        kop = (uit / pad).read_text().split('<header class="kop">')[1].split("</header>")[0]
+        assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training in Excellence")
+        assert '<p class="belofte" lang="en">' in kop
+
+
+def test_home_gaat_alleen_over_de_training(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    assert "laten bouwen" not in h and h.count("<section") == 1
