@@ -11,7 +11,7 @@
     "Basis: werken met AI": "Je leert wat een taalmodel kan en niet kan, en hoe je de uitkomst beoordeelt.",
     "Strategisch investeren in AI": "Je weegt ideeën op waarde, haalbaarheid en risico, en kiest waar je in investeert.",
     "Businesscase en waarde meten": "Je raamt kosten en opbrengst en kiest wat je gaat meten.",
-    "Strategie en roadmap": "Je verbindt AI met je doelen en legt de volgorde vast.",
+    "Strategie en roadmap": "Je verbindt AI met je doelen en maakt een eerste roadmap.",
     "Van pilot naar dagelijks gebruik": "Je beslist wanneer je stopt of doorgaat, en wie het beheer overneemt.",
     "De AI-native organisatie": "Je bepaalt hoe werk, rollen en besluiten veranderen als AI overal meewerkt.",
     "Gewoonten en weerstand": "Je oefent het gesprek met collega’s die twijfelen.",
@@ -34,9 +34,9 @@
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
       "modules": [
         "Basis: werken met AI",
+        "Strategie en roadmap",
         "Strategisch investeren in AI",
         "Businesscase en waarde meten",
-        "Strategie en roadmap",
         "De AI-native organisatie",
         "Je resultaat presenteren"
       ]
@@ -50,9 +50,9 @@
       "resultaat": "Een aanpak die je in één team hebt getest.",
       "modules": [
         "Basis: werken met AI",
+        "AI-maturity en adoptie meten",
         "Strategisch investeren in AI",
         "Gewoonten en weerstand",
-        "AI-maturity en adoptie meten",
         "Van één team naar de hele organisatie",
         "Je resultaat presenteren"
       ]
