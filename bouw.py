@@ -8,7 +8,7 @@ from pathlib import Path
 from thtx.controle import controleer
 from thtx.feiten import laad, live_fouten
 from thtx.omhulsel import omhulsel
-from thtx.paginas import home, nietgevonden, open_punten, privacy, training
+from thtx.paginas import concept_punten, home, nietgevonden, open_punten, privacy, training
 from thtx.route import programma, stappen
 from thtx.schema import ADRES, schema
 
@@ -22,7 +22,7 @@ def _tekst(naam: str) -> dict:
 def bouw(uit: Path, live: bool, vandaag: date, f: dict | None = None) -> list[str]:
     f = f or laad(HIER / "gegevens/ai-voor-managers.json")
     tt, th, tp = _tekst("ai-voor-managers"), _tekst("home"), _tekst("privacy")
-    if live and (fouten := live_fouten(f) + open_punten(tt, f)):
+    if live and (fouten := live_fouten(f) + open_punten(tt, f) + concept_punten(th)):
         raise SystemExit("De site kan nog niet live:\n- " + "\n- ".join(fouten))
     shutil.rmtree(uit, ignore_errors=True)
     uit.mkdir(parents=True)

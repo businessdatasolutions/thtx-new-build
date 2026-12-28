@@ -26,6 +26,11 @@ def open_punten(t: dict, f: dict) -> list[str]:
     return [f"vraag zonder antwoord: {q['v']}" for q in t["vragen"]["lijst"] if q["a"] is None]
 
 
+def concept_punten(home: dict) -> list[str]:
+    """De leergangen op home zijn een concept tot de eigenaar ze vaststelt (leergangen_vast in tekst/home.json)."""
+    return [] if home["leergangen_vast"] else ["de leergangen op home zijn nog een concept"]
+
+
 def _inbegrepen(f: dict, t: dict) -> list[str]:
     return t["data"]["inbegrepen"] + [f"{x['naam']} ({x['duur'][0].lower() + x['duur'][1:]})" for x in extras(f)]
 
@@ -40,7 +45,7 @@ def _dia(t: dict) -> str:
 def _feiten(f: dict) -> str:
     feiten = [("Duur", f"{f['duur']}, {f['vorm'].lower()}"), ("Voorkennis", "Geen technische kennis nodig"),
               ("Alleen", prijsregel(f["prijs_persoon"], f["btw"], " per persoon")),
-              ("Met je team", f"{prijsregel(f['prijs_team'], f['btw'])}, tot en met {f['team_max']} personen")]
+              ("Met je team", f"Vanaf {prijsregel(f['prijs_team_vanaf'], f['btw'], ' per persoon')}, tot en met {f['team_max']} personen")]
     return f'''<dl class="feiten">{"".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in feiten)}</dl>'''
 
 
@@ -72,14 +77,14 @@ def _data(f: dict, t: dict, vandaag: date) -> str:
 
 
 def training(f: dict, t: dict, vandaag: date) -> str:
-    persoon, team = prijsregel(f["prijs_persoon"], f["btw"]), prijsregel(f["prijs_team"], f["btw"])
+    persoon, team = prijsregel(f["prijs_persoon"], f["btw"]), "vanaf " + prijsregel(f["prijs_team_vanaf"], f["btw"], " per persoon")
     klaar = {x["id"] for x in extras(f)}
     s = [_eerste_scherm(f, t)]
     v = t["vier_vragen"]
     s.append(_sectie("vier-vragen", v["kop"], f'<p>{e(v["intro"])}</p><ol class="kaart">' + "".join(
         f'<li><p class="stil">{e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></li>' for a, b, c in v["vragen"]) + "</ol>"))
     s.append(_sectie("prijs", t["prijs"]["kop"], f'''<div class="drie"><div><p class="stil">Alleen</p><p class="groot">{persoon}</p><p>per persoon</p></div>
-<div><p class="stil">Met je team</p><p class="groot">{team}</p><p>voor een team tot en met {f["team_max"]} personen</p></div>
+<div><p class="stil">Met je team</p><p class="groot">Vanaf {prijsregel(f["prijs_team_vanaf"], f["btw"])}</p><p>per persoon, voor een team tot en met {f["team_max"]} personen</p></div>
 <div><p class="stil">Eerstvolgende training</p>{_data(f, t, vandaag)}</div></div>'''))
     s.append(_sectie("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">'))
     r = t["route"]
@@ -109,9 +114,27 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     return "".join(s)
 
 
+def _leergang(c: dict, t: dict) -> str:
+    dagen = "".join(f"<li><h4>{e(m)}</h4><p>{e(t['modules'][m])}</p></li>" for m in c["modules"])
+    status = "" if t["leergangen_vast"] else f'<p class="stil">{e(t["leergang_status"])}</p>'
+    return f'''<section id="{c["id"]}" class="leergang" aria-labelledby="k-{c["id"]}"><div class="breed">
+<div class="vraag"><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt="" loading="lazy"><h2 id="k-{c["id"]}">{e(c["vraag"])}</h2></div>
+<div><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dag. Je kiest zelf wanneer je ze volgt.</dd></dl>{status}</div>
+<ol>{dagen}</ol></div></section>
+'''
+
+
+def _ingang(t: dict) -> str:
+    """Vier collega's met een vraag. Elke vraag linkt naar de leergang eronder. De balk met de knop plakt zolang je hier bent."""
+    rij = "".join(f'''<a href="#{c["id"]}"><span class="ballon">{e(c["vraag"])}</span><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt=""></a>''' for c in t["collegas"])
+    return f'''<div class="zaal"><nav class="breed rij" aria-label="Vier vragen over AI">{rij}</nav></div>
+<div class="balk"><div class="breed"><a class="knop" href="#trainingen">{e(t["knop"])}</a></div></div>
+{"".join(_leergang(c, t) for c in t["collegas"])}'''
+
+
 def home(f: dict, t: dict, training: dict) -> str:
-    return f'''<div class="held"><div class="breed"><h1>{e(t["kop"])}</h1><img src="beeld/jasje-donker.webp" width="900" height="1200" alt="" fetchpriority="high"></div>
-<div class="donker"><div class="breed"><p class="zin">{e(t["belofte"])}</p><a class="knop" href="#trainingen">{e(t["knop"])}</a></div></div></div>
+    return f'''<div class="ingang"><div class="breed held"><h1>{e(t["kop"])}</h1><p class="zin">{e(t["belofte"])}</p></div>
+{_ingang(t)}</div>
 <section id="trainingen" aria-labelledby="k-trainingen"><div class="breed"><h2 id="k-trainingen">{e(t["trainingen_kop"])}</h2><div class="twee"><div><h3>{e(t["training_kop"])}</h3><p>{e(t["training"])}</p>
 <p><a href="ai-voor-managers/">{e(t["training_link"])}</a></p></div>
 {_dia(training)}</div>

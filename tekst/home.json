@@ -1,10 +1,94 @@
 {
   "gewijzigd": "2026-12-28",
-  "titel": "THTX: AI-trainingen voor directie, MT en managers",
-  "omschrijving": "Krijg grip op AI en maak scherpe keuzes. THTX geeft AI-trainingen voor directie, MT en managers. Je komt alleen of met je team.",
-  "kop": "Leer leiden met AI",
-  "belofte": "Krijg grip op AI, maak scherpe keuzes",
+  "titel": "THTX: AI-trainingen voor directie, MT en leidinggevenden",
+  "omschrijving": "Krijg grip op AI en maak scherpe keuzes. THTX geeft AI-trainingen voor directie, MT en leidinggevenden. Je komt alleen of met je team.",
+  "kop": "Krijg jij je collega’s mee met AI?",
+  "belofte": "Krijg grip op AI, maak scherpe keuzes. Trainingen voor directie, MT en leidinggevenden.",
   "knop": "Alle trainingen",
+  "leergangen_vast": false,
+  "leergang_status": "Concept. De inhoud van deze leergang staat nog niet vast.",
+  "modules": {
+    "Basis: werken met AI": "Je leert wat een taalmodel kan en niet kan, en hoe je de uitkomst beoordeelt.",
+    "Kansen kiezen": "Je weegt ideeën op waarde, haalbaarheid, data en risico.",
+    "Businesscase en waarde meten": "Je raamt kosten en opbrengst en kiest wat je gaat meten.",
+    "Strategie en roadmap": "Je verbindt AI met je doelen en legt de volgorde vast.",
+    "Van pilot naar dagelijks gebruik": "Je beslist wanneer je stopt of doorgaat, en wie het beheer overneemt.",
+    "Gewoonten en weerstand": "Je oefent het gesprek met collega’s die twijfelen.",
+    "Ambassadeurs en gebruik meten": "Je zoekt collega’s die vooroplopen en volgt hoe je team AI gebruikt.",
+    "Leren ontwerpen met AI": "Je maakt een korte training voor je eigen team.",
+    "Een proces herontwerpen": "Je bepaalt wat de medewerker doet, wat AI doet en waar een mens beslist.",
+    "Bouwen met agents": "Je bouwt een oplossing voor één taak en controleert wat de agent doet.",
+    "AI testen en bewaken": "Je maakt testvragen en spoort fouten en vooroordelen op.",
+    "Regels en risico’s": "Je vertaalt de AI Act en de privacyregels naar je eigen werk.",
+    "Rollen en toetsing inrichten": "Je legt vast wie toezicht houdt en wie beslist.",
+    "Je resultaat presenteren": "Je laat zien wat je hebt gemaakt en beantwoordt vragen van de groep."
+  },
+  "collegas": [
+    {
+      "beeld": "blazer-petrol",
+      "vraag": "Waar beginnen we met AI?",
+      "id": "waar-beginnen",
+      "leergang": "De AI-regisseur",
+      "voor": "Jijzelf of iemand uit je team, zoals een programmaleider.",
+      "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
+      "modules": [
+        "Basis: werken met AI",
+        "Kansen kiezen",
+        "Businesscase en waarde meten",
+        "Strategie en roadmap",
+        "Van pilot naar dagelijks gebruik",
+        "Je resultaat presenteren"
+      ]
+    },
+    {
+      "beeld": "blazer-taupe",
+      "vraag": "Wie leert ons met AI werken?",
+      "id": "leren-werken",
+      "leergang": "De AI-aanjager",
+      "voor": "Jijzelf of iemand uit je team, zoals een HR-adviseur of teamleider.",
+      "resultaat": "Een aanpak die je in één team hebt getest.",
+      "modules": [
+        "Basis: werken met AI",
+        "Kansen kiezen",
+        "Gewoonten en weerstand",
+        "Ambassadeurs en gebruik meten",
+        "Leren ontwerpen met AI",
+        "Je resultaat presenteren"
+      ]
+    },
+    {
+      "beeld": "jasje-donker",
+      "vraag": "Wat mag wel en niet met AI?",
+      "id": "wat-mag",
+      "leergang": "De AI-kadermaker",
+      "voor": "Jijzelf of iemand uit je team, zoals een privacy officer of kwaliteitsmanager.",
+      "resultaat": "Een kader met rollen, risico’s en toetsing.",
+      "modules": [
+        "Basis: werken met AI",
+        "Kansen kiezen",
+        "AI testen en bewaken",
+        "Regels en risico’s",
+        "Rollen en toetsing inrichten",
+        "Je resultaat presenteren"
+      ]
+    },
+    {
+      "beeld": "overhemd-blauwgrijs",
+      "vraag": "Kan AI dit niet voor ons doen?",
+      "id": "werk-laten-doen",
+      "leergang": "De AI-procesbouwer",
+      "voor": "Jijzelf of iemand uit je team, zoals een procesverbeteraar of applicatiebeheerder.",
+      "resultaat": "Een werkende agent of workflow.",
+      "modules": [
+        "Basis: werken met AI",
+        "Kansen kiezen",
+        "Een proces herontwerpen",
+        "Bouwen met agents",
+        "AI testen en bewaken",
+        "Je resultaat presenteren"
+      ]
+    }
+  ],
   "trainingen_kop": "Trainingen",
   "training_kop": "AI voor managers",
   "training": "In drie dagen maak je een concept van je AI-strategie in tien dia's. Je eerste prioriteit test je zelf.",

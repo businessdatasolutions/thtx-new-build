@@ -14,6 +14,14 @@ def _aanbod(naam: str, bedrag: int, btw: str) -> dict:
     return {"@type": "Offer", "name": naam, "category": "Paid", "price": bedrag, "priceCurrency": "EUR", "priceSpecification": prijs}
 
 
+def _vanaf(naam: str, bedrag: int, btw: str) -> dict:
+    """Een vanafprijs per persoon. Zonder vaste prijs, want die hangt af van het team."""
+    aanbod = _aanbod(naam, bedrag, btw)
+    del aanbod["price"], aanbod["priceSpecification"]["price"]
+    aanbod["priceSpecification"] |= {"minPrice": bedrag, "unitText": "per persoon"}
+    return aanbod
+
+
 def _kruimels(naam: str, url: str) -> dict:
     stappen = [("Home", ADRES), (naam, url)]
     return {"@type": "BreadcrumbList", "itemListElement": [
@@ -23,10 +31,10 @@ def _kruimels(naam: str, url: str) -> dict:
 def _training(f: dict, vandaag: date, route: list[dict]) -> dict:
     cursus = {
         "@type": "Course", "@id": f["url"] + "#training", "name": f["naam"], "url": f["url"], "inLanguage": "nl",
-        "description": "Training van 3 lesdagen voor directie, MT en managers. Je maakt een AI-strategie voor je eigen organisatie.",
+        "description": "Training van 3 lesdagen voor directie, MT en leidinggevenden. Je maakt een AI-strategie voor je eigen organisatie.",
         "coursePrerequisites": f["voorkennis"], "provider": {"@id": ORG},
         "offers": [_aanbod("Per persoon", f["prijs_persoon"], f["btw"]),
-                   _aanbod(f"Team tot en met {f['team_max']} personen", f["prijs_team"], f["btw"])],
+                   _vanaf(f"Team tot en met {f['team_max']} personen", f["prijs_team_vanaf"], f["btw"])],
     }
     if route:
         cursus["syllabusSections"] = [{"@type": "Syllabus", "name": s["naam"], "description": s["doen"]} for s in route]

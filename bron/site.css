@@ -20,12 +20,28 @@ figcaption{margin-top:12px}
 nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 
 .opening{padding-block:44px 64px}.opening.lees h2{font-size:1.5rem;margin-top:36px}
-/* Eerste scherm van home: kop op licht, uitleg op zwart, de foto loopt over beide vlakken. */
-.held{position:relative}.held h1{max-width:12.5em;padding-block:64px 26px}
-.held img{position:absolute;bottom:0;right:max(32px,(100% - 1116px)/2);width:min(31rem,42%);height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;pointer-events:none}
-.donker{background:var(--supporting);color:var(--bg-page);padding-block:30px 84px}
-.zin{font-size:1.5rem;font-weight:700;line-height:1.3;max-width:min(26em,50vw);margin-bottom:24px}
-.donker :focus-visible{outline-color:var(--bg-page)}
+/* Home: vier collega's op een licht en een zwart vlak. Hun vraag linkt naar een leergang eronder. */
+.held h1{font-size:clamp(2.25rem,5vw,4.25rem);line-height:1.02;letter-spacing:-.035em;padding-top:26px}
+.zin{font-size:1.25rem;line-height:1.4;max-width:none;margin:14px 0 24px}
+.zaal{background:linear-gradient(var(--bg-off-white) 58%,var(--supporting) 58%)}
+.rij{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.rij a{display:flex;flex-direction:column;align-items:center;justify-content:end;overflow:hidden;padding-top:4px;text-decoration:none;color:inherit}
+.rij img{display:block;width:100%;height:290px;object-fit:cover;object-position:top}
+.rij a:last-child img{transform:translateY(-34px) scale(1.55);transform-origin:top} /* deze foto is van verder weg genomen */
+.ballon{position:relative;z-index:1;max-width:17em;margin-bottom:16px;padding:12px 16px;line-height:1.3;text-align:center;text-wrap:balance;background:var(--bg-page);border:2px solid var(--supporting);border-radius:var(--radius-md)}
+.ballon::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:inherit;border:solid var(--supporting);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+.rij a:focus-visible{outline:0}.rij a:focus-visible .ballon{background:var(--supporting);color:var(--bg-page);outline:3px solid var(--bg-page);outline-offset:-7px}
+@media(hover:hover){.rij a:hover .ballon{background:var(--supporting);color:var(--bg-page)}}
+/* De balk met de knop blijft in beeld tot het blok Trainingen: onderaan tot je erlangs bent, daarna bovenaan. */
+.balk{position:sticky;top:0;bottom:0;z-index:2;background:var(--supporting);padding-block:14px}.balk .knop{font-size:1.25rem;padding:13px 28px}.balk :focus-visible{outline-color:var(--bg-page)}
+html:has(.ingang){scroll-padding-top:6.5rem}#trainingen{scroll-margin-top:-6.5rem}
+@media(prefers-reduced-motion:no-preference){html:has(.ingang){scroll-behavior:smooth}}
+.leergang{padding-block:28px}.leergang .breed{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 56px;align-items:center}.balk+.leergang .breed{border-top:0}
+.vraag{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}.vraag img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:top;background:var(--bg-cream)}.vraag h2{margin:0}
+.leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}
+.leergang ol{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg-page);border:1px solid var(--border-strong);counter-reset:dag}
+.leergang li{counter-increment:dag;padding:18px 20px 18px 52px;position:relative;box-shadow:0 0 0 .5px var(--border-strong)}.leergang li::before{content:counter(dag);position:absolute;left:22px;color:var(--text-secondary)}
+h4{margin:0 0 4px;font-size:1.0625rem;line-height:1.4}.leergang li p{margin:0;line-height:1.45}
 .twee{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .stil{margin-bottom:6px}.opening h1+.intro{margin-top:20px}
 .intro{max-width:36em}
@@ -39,7 +55,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 .dia{padding:28px 26px}.dia-kop{border-bottom:2px solid var(--supporting);padding-bottom:10px;margin-bottom:18px}.dia .stil{margin:22px 0 2px}
 .feiten{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 32px;margin:44px 0 0;border-top:1px solid var(--supporting);padding-top:18px}
 .feiten dt{color:var(--text-secondary)}dd{margin:0}
-.held+section .breed{border-top:0;padding-top:0}#trainingen h2{margin-bottom:28px}#trainingen .twee{align-items:start}#trainingen h3{margin-bottom:8px}
+#trainingen h2{margin-bottom:28px}#trainingen .twee{align-items:start}#trainingen h3{margin-bottom:8px}
 
 section{padding-block:64px}
 section .breed{border-top:1px solid var(--border-strong);padding-top:40px;max-width:1116px;padding-inline:0}
@@ -74,8 +90,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}le
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
 @media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten{grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
-@media(max-width:940px){.held h1{padding-block:20px 0}.held img{position:static;display:block;width:min(15rem,70%);margin:12px auto 0}.donker{padding-block:26px 32px}.zin{max-width:none}}
+@media(max-width:940px){.rij{grid-template-columns:1fr 1fr}.zaal{background-size:100% 50%}.rij img{height:200px}.leergang .breed{grid-template-columns:1fr;gap:24px}.leergang ol{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.kop .breed{padding-block:14px;gap:12px}.merk{gap:5px}.merk svg{height:60px}.merk b{font-size:1.4rem}.merk small{font-size:.8rem}.belofte{padding-left:12px;font-size:.9375rem}}
 @media(max-width:600px){#voor-wie .breed{display:block}#voor-wie img{width:min(15rem,70%);margin:20px auto 0}}
 @media(max-width:374px){.merk small{display:none}.merk b{margin:0}}
 @media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}
+@media(max-width:600px){.zin{font-size:1.125rem;margin-bottom:16px}.rij img{height:132px}.rij a:last-child img{transform:translateY(-14px) scale(1.35)}.ballon{padding:8px 10px;font-size:1rem;margin-bottom:12px}.balk{padding-block:10px}.vraag{grid-template-columns:84px 1fr;gap:16px}.vraag h2{font-size:1.4rem}.leergang ol{grid-template-columns:1fr}.leergang li{padding:14px 16px 14px 44px}.leergang li::before{left:18px}.leergang dl{display:block}.leergang dd{margin-bottom:8px}}

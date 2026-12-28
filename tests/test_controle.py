@@ -29,6 +29,7 @@ def site(tmp_path):
 @pytest.fixture
 def livesite(tmp_path, monkeypatch):
     monkeypatch.setattr(bouw, "open_punten", lambda *_: [])
+    monkeypatch.setattr(bouw, "concept_punten", lambda *_: [])
     bouw.bouw(tmp_path, live=True, vandaag=date(2027, 1, 1), f=feiten())
     return tmp_path
 
@@ -50,7 +51,7 @@ def test_goede_livesite(livesite):
 @pytest.mark.parametrize("pad, oud, nieuw, melding", [
     ("privacy/index.html", "<title>Privacyverklaring van THTX</title>", "", "geen titel"),
     ("privacy/index.html", '<meta name="description"', '<meta name="x"', "geen omschrijving"),
-    ("privacy/index.html", "Privacyverklaring van THTX</title>", "THTX: AI-trainingen voor directie, MT en managers</title>", "dubbele titel"),
+    ("privacy/index.html", "Privacyverklaring van THTX</title>", "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>", "dubbele titel"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "", "0 keer <h1>"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "<h1>A</h1><h1>B</h1>", "2 keer <h1>"),
     (T, "<h1>AI voor managers:", "<h1>AI:", "AI voor managers ontbreekt in <h1>"),

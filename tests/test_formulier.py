@@ -134,14 +134,38 @@ def test_dubbelklik(open_pagina):
     assert len(verzoeken) == 1
 
 
-def test_foto_op_home_bedekt_geen_tekst(browser, adres):
+def test_fotos_op_home_bedekken_geen_tekst(browser, adres):
     g = browser.new_page()
     g.goto(adres.replace("ai-voor-managers/index.html", "index.html"))
-    for breed in (320, 768, 940, 941, 1280, 1920):
+    for breed in (320, 390, 768, 940, 941, 1280, 1920):
         g.set_viewport_size({"width": breed, "height": 800})
         assert g.evaluate("""() => {
-            const f = document.querySelector('.held img').getBoundingClientRect();
-            return ['.held h1', '.donker .zin', '.donker .knop'].filter(q => {
-                const s = document.createRange(); s.selectNodeContents(document.querySelector(q)); const r = s.getBoundingClientRect();
-                return r.right > f.left && r.left < f.right && r.bottom > f.top + 1 && r.top < f.bottom - 1 }) }""") == [], breed
+            const zie = q => [...document.querySelectorAll(q)].filter(x => x.offsetParent);
+            const kader = x => { const s = document.createRange(); s.selectNodeContents(x); return s.getBoundingClientRect() };
+            return zie('.held h1, .zin, .ballon').filter(x => zie('.rij img').some(i => {
+                const r = kader(x), f = i.getBoundingClientRect(), kop = f.top + f.height * .06;  // boven het hoofd is de foto leeg
+                return r.right > f.left && r.left < f.right && r.bottom > kop && r.top < Math.min(f.bottom, i.parentElement.getBoundingClientRect().bottom) })).map(x => x.textContent) }""") == [], breed
+        assert g.evaluate("document.querySelector('.balk .knop').getBoundingClientRect().bottom") < 800, breed
     g.close()
+
+
+@pytest.mark.parametrize("breed,hoog", [(1280, 800), (768, 1024), (390, 844), (320, 640)])
+def test_vraag_scrolt_naar_leergang_en_knop_blijft_zichtbaar(browser, adres, breed, hoog):
+    c = browser.new_context(java_script_enabled=False, viewport={"width": breed, "height": hoog}, reduced_motion="reduce")
+    g = c.new_page()
+    g.goto(adres.replace("ai-voor-managers/index.html", "index.html"))
+    balk = g.locator(".ingang .balk")
+
+    def in_beeld(vak):
+        return vak["y"] >= -1 and vak["y"] + vak["height"] <= hoog + 1
+    assert in_beeld(balk.bounding_box())
+    assert g.locator(".rij a:visible").count() == 4  # ook op een telefoon alle vier de vragen
+    for i in range(4):
+        g.goto(g.url.split("#")[0])
+        g.locator(".rij a").nth(i).click()
+        b, kop = balk.bounding_box(), g.locator(".leergang h2").nth(i).bounding_box()
+        assert in_beeld(b) and in_beeld(kop) and kop["y"] >= b["y"] + b["height"], i  # de balk bedekt de kop niet
+    balk.locator(".knop").click()
+    assert in_beeld(g.locator("#k-trainingen").bounding_box())
+    assert balk.bounding_box()["y"] + balk.bounding_box()["height"] <= 1  # bij de trainingen is de knop niet meer nodig
+    c.close()

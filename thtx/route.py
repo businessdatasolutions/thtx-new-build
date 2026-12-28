@@ -47,7 +47,7 @@ Laatst gewijzigd: {t["gewijzigd"]}
 - Duur: {f["duur"]}, {f["vorm"].lower()}
 - Voorkennis: {f["voorkennis"]}
 - Prijs per persoon: {prijsregel(f["prijs_persoon"], f["btw"])}
-- Prijs voor een team tot en met {f["team_max"]} personen: {prijsregel(f["prijs_team"], f["btw"])}
+- Prijs voor een team tot en met {f["team_max"]} personen: vanaf {prijsregel(f["prijs_team_vanaf"], f["btw"], " per persoon")}
 - Vragen: {f["mail"]}
 
 De stappen staan in volgorde. Een stap is af als de regel bij "klaar als" klopt.

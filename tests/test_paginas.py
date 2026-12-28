@@ -39,7 +39,10 @@ def test_training(gebouwd):
     assert h.count("<h1") == 1 and "AI voor managers" in re.search(r"<h1.*?</h1>", h, re.S)[0]
     assert "8,7" in h and "3 deelnemers" not in h
     assert "Super actueel onderwerp op mijn werk." in h and h.count("Deelnemer, december 2026") == 1
-    assert "€\u00a02.650" in h and "€\u00a015.900" in h
+    assert "€\u00a02.650" in h
+    for pad in ("index.html", "ai-voor-managers/index.html", "ai-voor-managers/programma.md"):
+        tekst = (gebouwd[0] / pad).read_text()
+        assert "anaf €\u00a01.995 per persoon" in tekst and "15.900" not in tekst, pad
     assert "Meld je aan voor de eerste training" in h
     assert '<link rel="canonical" href="https://thtx.nl/ai-voor-managers/">' in h
 
@@ -71,25 +74,32 @@ def test_live_stopt_bij_open_punten(f, tmp_path):
     assert "btw is onbekend" in str(fout.value) and "Wat als de training niet doorgaat?" in str(fout.value)
 
 
+def test_live_stopt_zolang_de_leergangen_een_concept_zijn(f, tmp_path, monkeypatch):
+    monkeypatch.setattr(bouw, "open_punten", lambda *_: [])
+    with pytest.raises(SystemExit, match="leergangen op home zijn nog een concept"):
+        bouw.bouw(tmp_path, live=True, vandaag=date(2027, 1, 1), f=klaar(f, "21"))
+
+
 def test_noindex_alleen_buiten_live(f, gebouwd, tmp_path_factory, monkeypatch):
     assert 'content="noindex"' in (gebouwd[0] / "index.html").read_text()
     monkeypatch.setattr(bouw, "open_punten", lambda *_: [])
+    monkeypatch.setattr(bouw, "concept_punten", lambda *_: [])
     live = tmp_path_factory.mktemp("live")
     bouw.bouw(live, live=True, vandaag=date(2027, 1, 1), f=klaar(f, "21"))
     assert "noindex" not in (live / "index.html").read_text()
 
 
-def test_home_toont_de_foto_tussen_kop_en_uitleg():
-    import json
-    from pathlib import Path
-
-    from thtx.feiten import laad
-    from thtx.paginas import home
-    hier = Path(__file__).parent.parent
-    h = home(laad(hier / "gegevens/ai-voor-managers.json"), *(json.loads((hier / f"tekst/{n}.json").read_text()) for n in ("home", "ai-voor-managers")))
-    assert h.index("<h1>") < h.index('src="beeld/jasje-donker.webp"') < h.index('class="zin"') < h.index('class="knop"')
-    assert 'width="900" height="1200" alt=""' in h and "lazy" not in h
-    assert h.count('class="knop"') == 1  # één gele knop
+def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    ingang = h.split('<div class="ingang">')[1].split('<section id="trainingen"')[0]
+    vragen = re.findall(r'<a href="#([^"]+)"><span class="ballon">(.*?)</span>', ingang)
+    assert [v for _, v in vragen] == ["Waar beginnen we met AI?", "Wie leert ons met AI werken?", "Wat mag wel en niet met AI?", "Kan AI dit niet voor ons doen?"]
+    for (anker, vraag), naam in zip(vragen, ("regisseur", "aanjager", "kadermaker", "procesbouwer"), strict=True):
+        blok = ingang.split(f'<section id="{anker}"')[1].split("</section>")[0]
+        assert f">{vraag}</h2>" in blok and f"De AI-{naam}</h3>" in blok and "Concept." in blok and "Jijzelf of iemand uit je team" in blok and "<p>" not in blok.split("<h3>")[0]  # geen makkelijk antwoord op de vraag
+        assert blok.count("<li><h4>") == 6 and "€" not in blok  # zes modules, nog geen prijs
+    assert ingang.index('class="breed rij"') < ingang.index('class="knop"') < ingang.index("<section")  # de knop staat onder de personen
+    assert ingang.count('class="knop"') == 1 and "<script" not in ingang and "Wat zeg jij terug?" not in ingang
 
 
 def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
@@ -101,15 +111,15 @@ def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
         assert "<nav" not in kop and kop.count("<a ") == 1  # alleen het logo, geen menu
 
 
-def test_home_heeft_onder_de_belofte_direct_de_knop_alle_trainingen(gebouwd):
+def test_home_heeft_de_belofte_en_de_knop_alle_trainingen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    assert h.index("Leer leiden met AI</h1>") < h.index('class="zin"')
-    assert '<p class="zin">Krijg grip op AI, maak scherpe keuzes</p><a class="knop" href="#trainingen">Alle trainingen</a>' in h
+    assert h.index("Krijg jij je collega’s mee met AI?</h1>") < h.index('class="zin"')
+    assert '<p class="zin">Krijg grip op AI, maak scherpe keuzes. Trainingen voor directie, MT en leidinggevenden.</p>' in h and '<a class="knop" href="#trainingen">Alle trainingen</a>' in h
 
 
-def test_home_gaat_alleen_over_de_training(gebouwd):
+def test_home_heeft_vier_leergangen_trainingen_en_ervaringen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
-    assert "laten bouwen" not in h and h.count("<section") == 2
+    assert "laten bouwen" not in h and h.count("<section") == 6
 
 
 def test_home_toont_trainingen_met_resultaat_en_bewijs(gebouwd):
@@ -117,7 +127,7 @@ def test_home_toont_trainingen_met_resultaat_en_bewijs(gebouwd):
     training, bewijs = h.split('<section id="trainingen"')[1].split("</section>")[0], h.split('<section id="ervaringen"')[1].split("</section>")[0]
     assert ">Trainingen</h2>" in training and "<h3>AI voor managers</h3>" in training and 'href="ai-voor-managers/"' in training
     assert 'class="deck"' in training and "ingevuld voor een verzonnen bedrijf" in training
-    assert "THTX: AI-trainingen voor directie, MT en managers</title>" in h  # home gaat over het hele aanbod
+    assert "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>" in h  # home gaat over het hele aanbod
     assert "Deelnemers geven AI voor managers een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
 
 

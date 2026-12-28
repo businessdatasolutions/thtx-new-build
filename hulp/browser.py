@@ -21,6 +21,7 @@ class Stil(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+http.server.ThreadingHTTPServer.request_queue_size = 128  # vijf standen laden tegelijk; met de standaard van 5 vallen er verbindingen weg
 # Via een server, want de foutpagina gebruikt links vanaf de hoofdmap.
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Stil, directory=UIT))
 threading.Thread(target=server.serve_forever, daemon=True).start()

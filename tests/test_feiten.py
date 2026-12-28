@@ -38,10 +38,10 @@ def test_live_stopt_bij_onbekende_btw_en_onaffe_extra():
 
 
 def test_laden_stopt_bij_ontbrekend_feit(tmp_path, f):
-    del f["prijs_team"]
+    del f["prijs_team_vanaf"]
     pad = tmp_path / "x.json"
     pad.write_text(json.dumps(f))
-    with pytest.raises(SystemExit, match="prijs_team"):
+    with pytest.raises(SystemExit, match="prijs_team_vanaf"):
         laad(pad)
 
 

@@ -21,7 +21,8 @@ def test_course_zonder_datum(f):
     c = schema(f, "training", VANDAAG)[2]
     assert "hasCourseInstance" not in c
     assert c["offers"][0]["price"] == 2650 and c["offers"][0]["priceCurrency"] == "EUR"
-    assert c["offers"][1]["price"] == 15900
+    team = c["offers"][1]
+    assert "price" not in team and team["priceSpecification"]["minPrice"] == 1995 and team["priceSpecification"]["unitText"] == "per persoon"
     assert c["provider"]["@id"] == "https://thtx.nl/#organisatie"
 
 

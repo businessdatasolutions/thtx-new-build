@@ -1,8 +1,8 @@
 {
   "gewijzigd": "2026-12-28",
   "titel": "AI voor managers: training AI-strategie in 3 dagen",
-  "omschrijving": "Maak in drie lesdagen een AI-strategie voor je eigen organisatie. Voor directie, MT en managers, alleen of met je team. Technische kennis is niet nodig.",
-  "voor": "Voor directie, MT en managers",
+  "omschrijving": "Maak in drie lesdagen een AI-strategie voor je eigen organisatie. Voor directie, MT en leidinggevenden, alleen of met je team. Technische kennis is niet nodig.",
+  "voor": "Voor directie, MT en leidinggevenden",
   "kop": "AI voor managers: in drie dagen een AI-strategie voor je eigen organisatie",
   "intro": "Je brengt één strategische AI-vraag mee. Na dag 3 heb je een concept in tien dia's, met een eerste prioriteit die je zelf hebt getest.",
   "dia": {
@@ -191,7 +191,7 @@
     "lijst": [
       {
         "v": "Voor wie is de training?",
-        "a": "AI voor managers is voor directieleden, MT-leden en managers die moeten beslissen over de inzet van AI. Je kunt alleen komen of met je team."
+        "a": "AI voor managers is voor directieleden, MT-leden en leidinggevenden die moeten beslissen over de inzet van AI. Je kunt alleen komen of met je team."
       },
       {
         "v": "Heb ik technische kennis nodig?",

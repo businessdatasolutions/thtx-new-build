@@ -3,7 +3,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-SLEUTELS = ("naam url duur groep_min groep_max team_max taal vorm tijden voorkennis voorbereiding prijs_persoon prijs_team "
+SLEUTELS = ("naam url duur groep_min groep_max team_max taal vorm tijden voorkennis voorbereiding prijs_persoon prijs_team_vanaf "
             "btw cijfer quotes quote_van startdata extras trainer mail").split()
 BTW = ("onbekend", "vrijgesteld", "21")
 MAANDEN = "januari februari maart april mei juni juli augustus september oktober november december".split()
