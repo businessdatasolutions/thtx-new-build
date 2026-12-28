@@ -53,3 +53,9 @@ def test_pagina_schema_en_programma_noemen_dezelfde_stappen(f, tmp_path):
     cursus = next(x for x in graaf if x["@type"] == "Course")
     assert [s["name"] for s in cursus["syllabusSections"]] == namen
     assert '<link rel="alternate" type="text/markdown" href="programma.md"' in h and 'href="programma.md">' in h
+
+
+def test_roadmap_hoort_bij_dag_3():
+    """Net als in het lesmateriaal: op dag 1 de doelen, op dag 3 de roadmap."""
+    met = [s["id"] for s in T["route"]["stappen"] if "module" in s and "roadmap" in (s["naam"] + s["doen"] + s["klaar_als"]).lower()]
+    assert met == ["module-5"]

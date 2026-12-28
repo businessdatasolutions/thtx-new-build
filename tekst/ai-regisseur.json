@@ -94,9 +94,9 @@
       {
         "id": "module-2",
         "wanneer": "Dag 1, middag",
-        "module": "Strategie en roadmap",
+        "module": "Strategie en doelen",
         "doen": "Met AI bouw je een eigen adviesraad, die je antwoord van alle kanten bevraagt.",
-        "klaar_als": "Je vragenkaart, de aanleiding, je strategische doelen en je eerste roadmap zijn ingevuld."
+        "klaar_als": "Je vragenkaart, de aanleiding en je strategische doelen zijn ingevuld."
       },
       {
         "id": "module-3",
@@ -124,7 +124,7 @@
         "wanneer": "Dag 3, ochtend",
         "module": "De AI-native organisatie",
         "doen": "Met AI als scepticus oefen je het gesprek met mensen die twijfelen.",
-        "klaar_als": "De dia's over adoptie, governance en randvoorwaarden zijn ingevuld."
+        "klaar_als": "De dia's over adoptie, roadmap, governance en randvoorwaarden zijn ingevuld."
       },
       {
         "id": "module-6",
