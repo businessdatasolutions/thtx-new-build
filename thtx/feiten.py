@@ -24,11 +24,11 @@ def euro(bedrag: int | float) -> str:
     return "€\u00a0" + tekst.translate(str.maketrans(",.", ".,"))
 
 
-def prijsregel(bedrag: int, btw: str) -> str:
+def prijsregel(bedrag: int, btw: str, per: str = "") -> str:
     if btw == "vrijgesteld":
-        return f"{euro(bedrag)}, vrij van btw"
+        return f"{euro(bedrag)}{per}, vrij van btw"
     met = f" ({euro(bedrag * 121 / 100)} met btw)" if btw == "21" else ""
-    return f"{euro(bedrag)} zonder btw{met}"
+    return f"{euro(bedrag)}{per} zonder btw{met}"
 
 
 def datum(iso: str) -> str:

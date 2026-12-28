@@ -34,7 +34,7 @@ def _eerste_scherm(f: dict, t: dict) -> str:
     d = t["dia"]
     rijen = "".join(f'<li{" class=nu" if i == d["nu"] else ""}>{e(n)}</li>' for i, n in enumerate(d["lijst"], 1))
     feiten = [("Duur", f"{f['duur']}, {f['vorm'].lower()}"), ("Voorkennis", "Geen technische kennis nodig"),
-              ("Alleen", prijsregel(f["prijs_persoon"], f["btw"]) + " per persoon"),
+              ("Alleen", prijsregel(f["prijs_persoon"], f["btw"], " per persoon")),
               ("Met je team", f"{prijsregel(f['prijs_team'], f['btw'])}, tot en met {f['team_max']} personen")]
     return f'''<div class="opening breed"><div class="twee">
 <div><p class="stil">{e(t["voor"])}</p><h1>{e(t["kop"])}</h1><p class="intro">{e(t["intro"])}</p>
@@ -69,7 +69,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     s.append(_sectie("prijs", t["prijs"]["kop"], f'''<div class="drie"><div><p class="stil">Alleen</p><p class="groot">{persoon}</p><p>per persoon</p></div>
 <div><p class="stil">Met je team</p><p class="groot">{team}</p><p>voor een team tot en met {f["team_max"]} personen</p></div>
 <div><p class="stil">Eerstvolgende training</p>{_data(f, t, vandaag)}</div></div>'''))
-    s.append(_sectie("voor-wie", t["voor_wie"]["kop"], _alineas(t["voor_wie"]["tekst"])))
+    s.append(_sectie("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">'))
     r = t["route"]
     s.append(_sectie("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p><ol class="dagen">' + "".join(
         f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p></div><div><p class="stil">Klaar als</p><p>{e(i["klaar_als"])}</p></div></li>'
@@ -89,7 +89,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     inb = _inbegrepen(f, t)
     s.append(_sectie("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(r)}</li>" for r in inb) + f'</ul><p>{e(t["data"]["team"])}</p>'))
     s.append(_sectie("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'))
-    vul = {"persoon": persoon, "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
+    vul = {"persoon": prijsregel(f["prijs_persoon"], f["btw"], " per persoon"), "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
     s.append(_sectie("vragen", t["vragen"]["kop"], '<div class="vragen">' + "".join(
         f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
         if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"))
@@ -103,7 +103,7 @@ def home(f: dict, t: dict) -> str:
 <div class="donker"><div class="breed"><p class="intro">{e(t["intro"])}</p><a class="knop" href="ai-voor-managers/">{e(t["knop"])}</a></div></div></div>
 <section id="training" aria-labelledby="k-training"><div class="breed twee"><div><h2 id="k-training">{e(t["training_kop"])}</h2><p>{e(t["training"])}</p>
 <p><a href="ai-voor-managers/">{e(t["knop"])}</a></p></div>
-<dl class="feiten staand"><div><dt>Duur</dt><dd>{f["duur"]}, {f["vorm"].lower()}</dd></div><div><dt>Alleen</dt><dd>{prijsregel(f["prijs_persoon"], f["btw"])} per persoon</dd></div>
+<dl class="feiten staand"><div><dt>Duur</dt><dd>{f["duur"]}, {f["vorm"].lower()}</dd></div><div><dt>Alleen</dt><dd>{prijsregel(f["prijs_persoon"], f["btw"], " per persoon")}</dd></div>
 <div><dt>Met je team</dt><dd>{prijsregel(f["prijs_team"], f["btw"])}, tot en met {f["team_max"]} personen</dd></div></dl></div></section>
 '''
 

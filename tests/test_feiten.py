@@ -10,6 +10,7 @@ def test_prijs():
     assert euro(2650) == "€\u00a02.650"
     assert euro(3206.5) == "€\u00a03.206,50"
     assert prijsregel(2650, "vrijgesteld") == "€\u00a02.650, vrij van btw"
+    assert prijsregel(2650, "vrijgesteld", " per persoon") == "€\u00a02.650 per persoon, vrij van btw"
     assert prijsregel(2650, "21") == "€\u00a02.650 zonder btw (€\u00a03.206,50 met btw)"
     assert prijsregel(2650, "onbekend") == "€\u00a02.650 zonder btw"
 

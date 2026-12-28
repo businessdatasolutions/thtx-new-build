@@ -96,10 +96,18 @@ def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
     uit, _ = gebouwd
     for pad in ("index.html", "ai-voor-managers/index.html", "privacy/index.html", "404.html"):
         kop = (uit / pad).read_text().split('<header class="kop">')[1].split("</header>")[0]
-        assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training in Excellence")
+        assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training Business Excellence")
         assert '<p class="belofte" lang="en">' in kop
 
 
 def test_home_gaat_alleen_over_de_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     assert "laten bouwen" not in h and h.count("<section") == 1
+
+
+def test_training_toont_foto_bij_voor_wie(gebouwd):
+    uit, _ = gebouwd
+    h = (uit / "ai-voor-managers/index.html").read_text()
+    blok = h.split('<section id="voor-wie"')[1].split("</section>")[0]
+    assert '<img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">' in blok
+    assert h.count("blazer-taupe") == 1 and (uit / "beeld/blazer-taupe.webp").exists()

@@ -203,7 +203,7 @@
       },
       {
         "v": "Wat kost het en wat zit erin?",
-        "a": "AI voor managers kost {persoon} per persoon. Een team tot en met {team_max} personen betaalt {team}. Inbegrepen: {inbegrepen}."
+        "a": "AI voor managers kost {persoon}. Een team tot en met {team_max} personen betaalt {team}. Inbegrepen: {inbegrepen}."
       },
       {
         "v": "Kan ik met mijn team komen?",
