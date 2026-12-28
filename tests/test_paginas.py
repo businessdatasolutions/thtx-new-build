@@ -151,6 +151,13 @@ def test_training_toont_foto_bij_voor_wie(gebouwd):
     assert h.count("blazer-geelgroen") == 1 and (uit / "beeld/blazer-geelgroen.webp").exists()
 
 
+def test_toegang_tot_frontiermodel_staat_bij_de_prijs_en_in_de_vraag(gebouwd):
+    h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
+    prijs, vragen = (h.split(f'<section id="{i}"')[1].split("</section>")[0] for i in ("data", "vragen"))
+    assert "Toegang tot een frontiermodel" in prijs and "voor de duur van de leergang</li>" in prijs
+    assert "toegang tot een frontiermodel voor de duur van de leergang" in vragen
+
+
 def test_leergang_heeft_hetzelfde_programma_als_op_home(gebouwd):
     uit, _ = gebouwd
     home, leergang = ((uit / p).read_text() for p in ("index.html", "ai-regisseur/index.html"))

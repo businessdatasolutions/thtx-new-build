@@ -114,7 +114,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     inb = _inbegrepen(f, t)
     s.append(_sectie("data", t["data"]["kop"], "<ul>" + "".join(f"<li>{e(r)}</li>" for r in inb) + f'</ul><p>{e(t["data"]["team"])}</p>'))
     s.append(_sectie("team", t["team"]["kop"], _alineas(t["team"]["tekst"]) + f'<p>Een team tot en met {f["team_max"]} personen betaalt {team}.</p>'))
-    vul = {"persoon": prijsregel(f["prijs_persoon"], f["btw"], " per persoon"), "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
+    vul = {"persoon": prijsregel(f["prijs_persoon"], f["btw"], " per persoon"), "team": team, "team_max": f["team_max"], "inbegrepen": ", ".join(["drie lesdagen", "het lesmateriaal", "toegang tot een frontiermodel voor de duur van de leergang"] + [x["naam"] if x["id"] == "gemini" else x["naam"].lower() for x in extras(f)])}
     s.append(_sectie("vragen", t["vragen"]["kop"], '<div class="vragen">' + "".join(
         f'<div><h3>{e(q["v"])}</h3><p>{e(q["a"].format(**vul))}</p></div>' for q in t["vragen"]["lijst"]
         if q["a"] and (q.get("extra") is None or q["extra"] in klaar)) + "</div>"))
