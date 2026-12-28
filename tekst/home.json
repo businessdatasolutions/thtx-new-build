@@ -16,7 +16,7 @@
     "Gewoonten en weerstand": "Je oefent het gesprek met collega’s die twijfelen.",
     "AI-maturity en adoptie meten": "Je bepaalt hoe ver je organisatie is met AI en volgt hoe je team het gebruikt.",
     "Leren ontwerpen met AI": "Je maakt een korte training voor je eigen team.",
-    "Agentic workflows inrichten en beheren": "Je bepaalt wat AI doet, waar een mens beslist en wie de workflow beheert.",
+    "Agentic workflows inrichten en beheren": "Je bepaalt wat AI doet en waar een mens beslist.",
     "Bouwen met agents": "Je bouwt een oplossing voor één taak en controleert wat de agent doet.",
     "AI testen en bewaken": "Je maakt testvragen en spoort fouten en vooroordelen op.",
     "Regels en risico’s": "Je vertaalt de AI Act en de privacyregels naar je eigen werk.",
@@ -81,10 +81,10 @@
       "resultaat": "Een werkende agent of workflow.",
       "modules": [
         "Basis: werken met AI",
-        "Strategisch investeren in AI",
-        "Agentic workflows inrichten en beheren",
         "Bouwen met agents",
         "AI testen en bewaken",
+        "Agentic workflows inrichten en beheren",
+        "Van pilot naar dagelijks gebruik",
         "Je resultaat presenteren"
       ]
     }
