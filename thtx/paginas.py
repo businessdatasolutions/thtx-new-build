@@ -95,7 +95,7 @@ def training(f: dict, t: dict, vandaag: date) -> str:
     s.append(_sectie("prijs", t["prijs"]["kop"], f'''<div class="drie"><div><p class="stil">Alleen</p><p class="groot">{persoon}</p><p>per persoon</p></div>
 <div><p class="stil">Met je team</p><p class="groot">Vanaf {prijsregel(f["prijs_team_vanaf"], f["btw"])}</p><p>per persoon, voor een team tot en met {f["team_max"]} personen</p></div>
 <div><p class="stil">Eerstvolgende leergang</p>{_data(f, t, vandaag)}</div></div>'''))
-    s.append(_sectie("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">'))
+    s.append(_sectie("voor-wie", t["voor_wie"]["kop"], f'<div>{_alineas(t["voor_wie"]["tekst"])}</div><img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="" loading="lazy">'))
     r = t["route"]
     s.append(_sectie("lesdagen", r["kop"], f'<p>{e(r["intro"])}</p><ol class="dagen">' + "".join(
         f'<li><p class="stil">{e(i["wanneer"])}</p><div><h3>{e(i["naam"])}</h3><p>{e(i["doen"])}</p></div><div><p class="stil">Klaar als</p><p>{e(i["klaar_als"])}</p></div></li>'

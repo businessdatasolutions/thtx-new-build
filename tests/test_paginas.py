@@ -147,8 +147,8 @@ def test_training_toont_foto_bij_voor_wie(gebouwd):
     uit, _ = gebouwd
     h = (uit / "ai-regisseur/index.html").read_text()
     blok = h.split('<section id="voor-wie"')[1].split("</section>")[0]
-    assert '<img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">' in blok
-    assert h.count("blazer-taupe") == 1 and (uit / "beeld/blazer-taupe.webp").exists()
+    assert '<img src="../beeld/blazer-geelgroen.webp" width="900" height="1200" alt="" loading="lazy">' in blok
+    assert h.count("blazer-geelgroen") == 1 and (uit / "beeld/blazer-geelgroen.webp").exists()
 
 
 def test_leergang_heeft_hetzelfde_programma_als_op_home(gebouwd):
