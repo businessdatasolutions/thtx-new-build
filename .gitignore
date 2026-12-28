@@ -1,0 +1,9 @@
+_check/
+.DS_Store
+__pycache__/
+.pytest_cache/
+# Alleen lokaal: interne stukken
+/docs/
+/.superpowers/
+# Wordt gebouwd
+/uit/
