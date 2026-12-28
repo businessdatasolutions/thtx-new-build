@@ -36,8 +36,8 @@ def open_punten(t: dict, f: dict) -> list[str]:
 
 
 def concept_punten(home: dict) -> list[str]:
-    """De leergangen op home zijn een concept tot de eigenaar ze vaststelt (leergangen_vast in tekst/home.json)."""
-    return [] if home["leergangen_vast"] else ["de leergangen op home zijn nog een concept"]
+    """Een leergang op home is een concept tot de eigenaar hem vaststelt ("vast": true bij die leergang in tekst/home.json)."""
+    return [] if all(c.get("vast") for c in home["collegas"]) else ["de leergangen op home zijn nog een concept"]
 
 
 def _inbegrepen(f: dict, t: dict) -> list[str]:
@@ -127,7 +127,7 @@ def _leergang(c: dict, t: dict) -> str:
     li = [f"<li><h4>{e(m)}</h4><p>{e(t['modules'][m])}</p></li>" for m in c["modules"]]
     # Twee modules van een dagdeel vormen samen een dag. De nummers staan niet in beeld; start houdt ze goed voor een schermlezer.
     dagen = "".join(f'<div><p class="dagkop">Dag {i // 2 + 1}</p><ol start="{i + 1}">{"".join(li[i:i + 2])}</ol></div>' for i in range(0, len(li), 2))
-    status = "" if t["leergangen_vast"] else f'<p class="stil">{e(t["leergang_status"])}</p>'
+    status = "" if c.get("vast") else f'<p class="stil">{e(t["leergang_status"])}</p>'
     link = _rijen(c.get("links", []))
     return f'''<section id="{c["id"]}" class="leergang" aria-labelledby="k-{c["id"]}"><div class="breed">
 <div class="persoon"><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt="" loading="lazy"></div>

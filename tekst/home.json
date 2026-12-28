@@ -5,7 +5,6 @@
   "kop": "Krijg jij je collega’s mee met AI?",
   "belofte": "Krijg grip op AI, maak scherpe keuzes. Trainingen voor directie, MT en leidinggevenden.",
   "knop": "Alle trainingen",
-  "leergangen_vast": false,
   "leergang_status": "Concept. De inhoud van deze leergang staat nog niet vast.",
   "modules": {
     "Basis: werken met AI": "Je leert wat een taalmodel kan en nog niet kan, en hoe je de uitkomst beoordeelt.",
@@ -30,6 +29,7 @@
       "vraag": "Waar beginnen we met AI?",
       "id": "waar-beginnen",
       "leergang": "De AI-regisseur",
+      "vast": true,
       "voor": "Jijzelf of iemand uit je team, zoals een programmaleider.",
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
       "links": [

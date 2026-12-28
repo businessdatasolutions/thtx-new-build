@@ -98,7 +98,7 @@ def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
     assert [v for _, v in vragen] == ["Waar beginnen we met AI?", "Wie leert ons met AI werken?", "Wat mag wel en niet met AI?", "Kan AI dit niet voor ons doen?"]
     for (anker, vraag), naam in zip(vragen, ("regisseur", "aanjager", "kadermaker", "procesbouwer"), strict=True):
         blok = ingang.split(f'<section id="{anker}"')[1].split("</section>")[0]
-        assert f">{vraag}</h2>" in blok and f"De AI-{naam}</h3>" in blok and "Concept." in blok and "Jijzelf of iemand uit je team" in blok and "<p>" not in blok.split("<h3>")[0]  # geen makkelijk antwoord op de vraag
+        assert f">{vraag}</h2>" in blok and f"De AI-{naam}</h3>" in blok and ("Concept." in blok) == (naam != "regisseur") and "Jijzelf of iemand uit je team" in blok and "<p>" not in blok.split("<h3>")[0]  # geen makkelijk antwoord op de vraag
         assert ('href="ai-regisseur/"' in blok) == (naam == "regisseur")  # alleen deze leergang bestaat al
         assert ('href="ai-voorstel-beoordelen/"' in blok) == (naam == "regisseur")
         assert blok.count("<li><h4>") == 6 and "€" not in blok  # zes modules, nog geen prijs
