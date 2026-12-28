@@ -165,6 +165,8 @@ def test_vraag_scrolt_naar_leergang_en_knop_blijft_zichtbaar(browser, adres, bre
         g.locator(".rij a").nth(i).click()
         b, kop = balk.bounding_box(), g.locator(".leergang h2").nth(i).bounding_box()
         assert in_beeld(b) and in_beeld(kop) and kop["y"] >= b["y"] + b["height"], i  # de balk bedekt de kop niet
+        assert abs(b["y"]) <= 1, i  # de pagina scrolt helemaal door: boven de balk blijft geen strook van de foto's over
+        assert kop["y"] - b["height"] <= 32, i  # weinig wit onder de balk, zodat er meer van het programma in beeld is
     balk.locator(".knop").click()
     assert in_beeld(g.locator(".leergang h2").first.bounding_box())
     assert in_beeld(balk.bounding_box())

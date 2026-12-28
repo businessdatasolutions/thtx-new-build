@@ -136,7 +136,7 @@ def test_home_toont_bewijs_en_voorlopig_geen_losse_training(gebouwd):
     bewijs = h.split('<section id="ervaringen"')[1].split("</section>")[0]
     assert 'class="deck"' not in h and 'class="feiten"' not in h and ">Trainingen</h2>" not in h  # komt later bij een leergang
     assert "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>" in h  # home gaat over het hele aanbod
-    assert "Deelnemers geven AI voor managers een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
+    assert "Deelnemers geven de leergang AI-regisseur een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
 
 
 def test_training_toont_foto_bij_voor_wie(gebouwd):

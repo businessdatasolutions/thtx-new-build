@@ -34,17 +34,20 @@ nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 @media(hover:hover){.rij a:hover .ballon{background:var(--supporting);color:var(--bg-page)}}
 /* De balk met de knop blijft in beeld tot het blok Trainingen: onderaan tot je erlangs bent, daarna bovenaan. */
 .balk{position:sticky;top:0;bottom:0;z-index:2;background:var(--supporting);padding-block:14px}.balk .knop{font-size:1.25rem;padding:13px 28px}.balk :focus-visible{outline-color:var(--bg-page)}
-html:has(.ingang){scroll-padding-top:6.5rem}
+/* Minder dan de hoogte van de balk: het wit boven de vraag schuift eronder, zodat meer van het programma in beeld komt. */
+html:has(.ingang){scroll-padding-top:3.5rem}
 @media(prefers-reduced-motion:no-preference){html:has(.ingang){scroll-behavior:smooth}}
-.leergang{padding-block:28px}.leergang .breed{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 56px;align-items:center}.leergang:first-child .breed{border-top:0}
-.vraag{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}.vraag img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:top;background:var(--bg-cream)}.vraag h2{margin:0}
-.leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}
-/* Elke kolom is een dag. Met subgrid staan de modules van alle dagen op dezelfde hoogte. */
-.leerdagen{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);counter-reset:module}
-.leerdagen>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}.dagkop{margin:0 0 8px;font-weight:600}
-.leergang ol{grid-row:span 2;display:grid;grid-template-rows:subgrid;list-style:none;margin:0;padding:0;background:var(--bg-page);border:1px solid var(--border-strong)}.leerdagen>div+div ol{border-left:0}
-.leergang li{counter-increment:module;padding:18px 20px 18px 52px;position:relative;}.leergang li+li{border-top:1px solid var(--border-strong)}.leergang li::before{content:counter(module);position:absolute;left:22px;color:var(--text-secondary)}
-h4{margin:0 0 4px;font-size:1.0625rem;line-height:1.4}.leergang li p{margin:0;line-height:1.45}
+/* Leergang: de persoon staat naast het programma, op de grens van licht en zwart. Het zwart loopt over de volle breedte. */
+.leergang{padding-top:16px;overflow-x:clip}.leergang .breed{display:grid;grid-template-columns:310px minmax(0,1fr);column-gap:48px;border-top:0}
+.persoon{grid-row:1/3;align-self:end;position:relative;z-index:1;overflow:hidden}.persoon img{display:block;width:100%;height:560px;object-fit:cover;object-position:top}
+.leergang:last-child .persoon img{transform:translateY(-6px) scale(1.6);transform-origin:top} /* deze foto is van verder weg genomen */
+.gegevens{padding-bottom:32px}.gegevens h2{margin-bottom:20px;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.03;letter-spacing:-.035em}
+.leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}.leergang dd{margin:0}
+.leerdagen{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;padding-block:36px 48px;color:var(--bg-page)}
+.leerdagen::before{content:"";position:absolute;inset:0 -100vw;background:var(--supporting)}.leerdagen>div{position:relative}
+.dagkop{margin:0 0 20px;font-size:1.75rem;font-weight:600;line-height:1.1;letter-spacing:-.02em}.leergang ol{list-style:none;margin:0;padding:0}
+.leergang li+li{margin-top:20px;padding-top:20px;border-top:1px solid var(--text-secondary)}.leergang li p{margin:0;line-height:1.45;color:var(--border-strong)}
+h4{margin:0 0 4px;font-size:1.0625rem;line-height:1.4;text-wrap:balance}
 .twee{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .stil{margin-bottom:6px}.opening h1+.intro{margin-top:20px}
 .intro{max-width:36em}
@@ -92,9 +95,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}le
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
 @media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten{grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
-@media(max-width:940px){.rij{grid-template-columns:1fr 1fr}.zaal{background-size:100% 50%}.rij img{height:200px}.leergang .breed{grid-template-columns:1fr;gap:24px}.leerdagen{grid-template-columns:1fr;grid-template-rows:none;gap:20px}.leerdagen>div,.leergang ol{display:block}.leerdagen>div+div ol{border-left:1px solid var(--border-strong)}}
+@media(max-width:940px){.rij{grid-template-columns:1fr 1fr}.zaal{background-size:100% 50%}.rij img{height:200px}.leergang .breed{grid-template-columns:200px minmax(0,1fr);column-gap:28px}.persoon{grid-row:1}.persoon img{height:300px}.leerdagen{grid-column:1/-1}}
 @media(max-width:600px){.kop .breed{padding-block:14px;gap:12px}.merk{gap:5px}.merk svg{height:60px}.merk b{font-size:1.4rem}.merk small{font-size:.8rem}.belofte{padding-left:12px;font-size:.9375rem}}
 @media(max-width:600px){#voor-wie .breed{display:block}#voor-wie img{width:min(15rem,70%);margin:20px auto 0}}
 @media(max-width:374px){.merk small{display:none}.merk b{margin:0}}
 @media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}
-@media(max-width:600px){.zin{font-size:1.125rem;margin-bottom:16px}.rij img{height:132px}.rij a:last-child img{transform:translateY(-14px) scale(1.35)}.ballon{padding:8px 10px;font-size:1rem;margin-bottom:12px}.balk{padding-block:10px}.vraag{grid-template-columns:84px 1fr;gap:16px}.vraag h2{font-size:1.4rem}.leergang li{padding:14px 16px 14px 44px}.leergang li::before{left:18px}.leergang dl{display:block}.leergang dd{margin-bottom:8px}}
+@media(max-width:600px){.zin{font-size:1.125rem;margin-bottom:16px}.rij img{height:132px}.rij a:last-child img{transform:translateY(-14px) scale(1.35)}.ballon{padding:8px 10px;font-size:1rem;margin-bottom:12px}.balk{padding-block:10px}.leergang .breed,.leerdagen{grid-template-columns:minmax(0,1fr)}.persoon{grid-row:2;width:240px;justify-self:center}.persoon img{height:270px}.gegevens{padding-bottom:16px}.leergang dl{display:block}.leergang dd{margin-bottom:8px}}
