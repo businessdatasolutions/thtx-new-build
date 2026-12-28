@@ -115,12 +115,14 @@ def training(f: dict, t: dict, vandaag: date) -> str:
 
 
 def _leergang(c: dict, t: dict) -> str:
-    dagen = "".join(f"<li><h4>{e(m)}</h4><p>{e(t['modules'][m])}</p></li>" for m in c["modules"])
+    li = [f"<li><h4>{e(m)}</h4><p>{e(t['modules'][m])}</p></li>" for m in c["modules"]]
+    # Twee modules van een dagdeel vormen samen een dag. Met start telt de nummering door.
+    dagen = "".join(f'<div><p class="dagkop">Dag {i // 2 + 1}</p><ol start="{i + 1}">{"".join(li[i:i + 2])}</ol></div>' for i in range(0, len(li), 2))
     status = "" if t["leergangen_vast"] else f'<p class="stil">{e(t["leergang_status"])}</p>'
     return f'''<section id="{c["id"]}" class="leergang" aria-labelledby="k-{c["id"]}"><div class="breed">
 <div class="vraag"><img src="beeld/{c["beeld"]}.webp" width="900" height="1200" alt="" loading="lazy"><h2 id="k-{c["id"]}">{e(c["vraag"])}</h2></div>
 <div><h3>Leergang {e(c["leergang"])}</h3><dl><dt>Voor wie</dt><dd>{e(c["voor"])}</dd><dt>Resultaat</dt><dd>{e(c["resultaat"])}</dd><dt>Vorm</dt><dd>{len(c["modules"])} modules van één dagdeel, samen {len(c["modules"]) // 2} dagen.</dd></dl>{status}</div>
-<ol>{dagen}</ol></div></section>
+<div class="leerdagen">{dagen}</div></div></section>
 '''
 
 

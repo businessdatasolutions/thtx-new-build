@@ -39,8 +39,11 @@ html:has(.ingang){scroll-padding-top:6.5rem}
 .leergang{padding-block:28px}.leergang .breed{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 56px;align-items:center}.leergang:first-child .breed{border-top:0}
 .vraag{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}.vraag img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:top;background:var(--bg-cream)}.vraag h2{margin:0}
 .leergang dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0}.leergang dt{color:var(--text-secondary)}
-.leergang ol{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg-page);border:1px solid var(--border-strong);counter-reset:dag}
-.leergang li{counter-increment:dag;padding:18px 20px 18px 52px;position:relative;box-shadow:0 0 0 .5px var(--border-strong)}.leergang li::before{content:counter(dag);position:absolute;left:22px;color:var(--text-secondary)}
+/* Elke kolom is een dag. Met subgrid staan de modules van alle dagen op dezelfde hoogte. */
+.leerdagen{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);counter-reset:module}
+.leerdagen>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}.dagkop{margin:0 0 8px;font-weight:600}
+.leergang ol{grid-row:span 2;display:grid;grid-template-rows:subgrid;list-style:none;margin:0;padding:0;background:var(--bg-page);border:1px solid var(--border-strong)}.leerdagen>div+div ol{border-left:0}
+.leergang li{counter-increment:module;padding:18px 20px 18px 52px;position:relative;}.leergang li+li{border-top:1px solid var(--border-strong)}.leergang li::before{content:counter(module);position:absolute;left:22px;color:var(--text-secondary)}
 h4{margin:0 0 4px;font-size:1.0625rem;line-height:1.4}.leergang li p{margin:0;line-height:1.45}
 .twee{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .stil{margin-bottom:6px}.opening h1+.intro{margin-top:20px}
@@ -89,9 +92,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}le
 
 @media(max-width:1244px){section .breed{margin-inline:32px}}
 @media(max-width:900px){.twee,.drie{grid-template-columns:1fr;gap:32px}.kaart{grid-template-columns:1fr 1fr!important}.kaart li{grid-template-rows:none;grid-row:auto;align-content:start}.kaart li:nth-child(odd){border-left:0}.kaart li:nth-child(n+3){border-top:1px solid var(--border)}.feiten{grid-template-columns:1fr 1fr}.dagen li{grid-template-columns:1fr;gap:8px}}
-@media(max-width:940px){.rij{grid-template-columns:1fr 1fr}.zaal{background-size:100% 50%}.rij img{height:200px}.leergang .breed{grid-template-columns:1fr;gap:24px}.leergang ol{grid-template-columns:1fr 1fr}}
+@media(max-width:940px){.rij{grid-template-columns:1fr 1fr}.zaal{background-size:100% 50%}.rij img{height:200px}.leergang .breed{grid-template-columns:1fr;gap:24px}.leerdagen{grid-template-columns:1fr;grid-template-rows:none;gap:20px}.leerdagen>div,.leergang ol{display:block}.leerdagen>div+div ol{border-left:1px solid var(--border-strong)}}
 @media(max-width:600px){.kop .breed{padding-block:14px;gap:12px}.merk{gap:5px}.merk svg{height:60px}.merk b{font-size:1.4rem}.merk small{font-size:.8rem}.belofte{padding-left:12px;font-size:.9375rem}}
 @media(max-width:600px){#voor-wie .breed{display:block}#voor-wie img{width:min(15rem,70%);margin:20px auto 0}}
 @media(max-width:374px){.merk small{display:none}.merk b{margin:0}}
 @media(max-width:600px){.breed{padding-inline:20px}section .breed{margin-inline:20px}.opening{padding-block:20px 40px}h1{font-size:2.1rem}h2{font-size:1.6rem}.opening h1+.intro{margin-top:14px}.actie{margin-top:20px}.deck{grid-template-columns:1fr}.deck ol{display:none}.aanvraag,.kaart,.extras,.beelden,.vragen{grid-template-columns:1fr!important}.kaart li{border-left:0;border-top:1px solid var(--border)}.kaart li:first-child{border-top:0}section{padding-block:32px}section .breed{padding-top:28px}.feiten{margin-top:28px}}
-@media(max-width:600px){.zin{font-size:1.125rem;margin-bottom:16px}.rij img{height:132px}.rij a:last-child img{transform:translateY(-14px) scale(1.35)}.ballon{padding:8px 10px;font-size:1rem;margin-bottom:12px}.balk{padding-block:10px}.vraag{grid-template-columns:84px 1fr;gap:16px}.vraag h2{font-size:1.4rem}.leergang ol{grid-template-columns:1fr}.leergang li{padding:14px 16px 14px 44px}.leergang li::before{left:18px}.leergang dl{display:block}.leergang dd{margin-bottom:8px}}
+@media(max-width:600px){.zin{font-size:1.125rem;margin-bottom:16px}.rij img{height:132px}.rij a:last-child img{transform:translateY(-14px) scale(1.35)}.ballon{padding:8px 10px;font-size:1rem;margin-bottom:12px}.balk{padding-block:10px}.vraag{grid-template-columns:84px 1fr;gap:16px}.vraag h2{font-size:1.4rem}.leergang li{padding:14px 16px 14px 44px}.leergang li::before{left:18px}.leergang dl{display:block}.leergang dd{margin-bottom:8px}}

@@ -125,6 +125,9 @@ def test_home_heeft_vier_leergangen_en_ervaringen(gebouwd):
 def test_leergang_duurt_drie_dagen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     assert h.count("6 modules van één dagdeel, samen 3 dagen.") == 4
+    blok = h.split('id="leren-werken"')[1].split("</section>")[0]
+    dagen = [re.findall(r"<h4>(.*?)</h4>", d) for d in blok.split('<p class="dagkop">')[1:]]
+    assert [len(d) for d in dagen] == [2, 2, 2] and dagen[0] == ["Basis: werken met AI", "AI-maturity en adoptie meten"]
     assert "kiest zelf" not in h and "van één dag." not in h  # zelf kiezen staat voorlopig niet op de site
 
 
