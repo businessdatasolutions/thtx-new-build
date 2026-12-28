@@ -141,7 +141,7 @@ def test_foto_op_home_bedekt_geen_tekst(browser, adres):
         g.set_viewport_size({"width": breed, "height": 800})
         assert g.evaluate("""() => {
             const f = document.querySelector('.held img').getBoundingClientRect();
-            return ['.held h1', '.donker .zin', '.donker .intro', '.donker .knop'].filter(q => {
+            return ['.held h1', '.donker .zin', '.donker .knop'].filter(q => {
                 const s = document.createRange(); s.selectNodeContents(document.querySelector(q)); const r = s.getBoundingClientRect();
                 return r.right > f.left && r.left < f.right && r.bottom > f.top + 1 && r.top < f.bottom - 1 }) }""") == [], breed
     g.close()

@@ -111,12 +111,12 @@ def training(f: dict, t: dict, vandaag: date) -> str:
 
 def home(f: dict, t: dict, training: dict) -> str:
     return f'''<div class="held"><div class="breed"><h1>{e(t["kop"])}</h1><img src="beeld/jasje-donker.webp" width="900" height="1200" alt="" fetchpriority="high"></div>
-<div class="donker"><div class="breed"><p class="zin">{e(t["belofte"])}</p><p class="intro">{e(t["intro"])}</p><a class="knop" href="ai-voor-managers/">{e(t["knop"])}</a></div></div></div>
-<section id="training" aria-labelledby="k-training"><div class="breed"><div class="twee"><div><h2 id="k-training">{e(t["training_kop"])}</h2><p>{e(t["training"])}</p>
-<p><a href="ai-voor-managers/">{e(t["knop"])}</a></p></div>
+<div class="donker"><div class="breed"><p class="zin">{e(t["belofte"])}</p><a class="knop" href="#trainingen">{e(t["knop"])}</a></div></div></div>
+<section id="trainingen" aria-labelledby="k-trainingen"><div class="breed"><h2 id="k-trainingen">{e(t["trainingen_kop"])}</h2><div class="twee"><div><h3>{e(t["training_kop"])}</h3><p>{e(t["training"])}</p>
+<p><a href="ai-voor-managers/">{e(t["training_link"])}</a></p></div>
 {_dia(training)}</div>
 {_feiten(f)}</div></section>
-{_sectie("ervaringen", training["ervaringen"]["kop"], _quotes(f, f["quotes"][:1]))}'''
+{_sectie("ervaringen", t["ervaringen_kop"], _quotes(f, f["quotes"][:1]))}'''
 
 
 def privacy(f: dict, t: dict) -> str:
