@@ -21,7 +21,7 @@ def formulier(f: dict, heeft_datum: bool) -> str:
 <p class="aantal"><label for="f-aantal">Met hoeveel personen? (2 tot en met {mx})</label><input id="f-aantal" name="aantal" type="number" inputmode="numeric"></p>
 <p><label for="f-naam">Je naam</label><input id="f-naam" name="name" autocomplete="name" maxlength="100" required></p>
 <p><label for="f-mail">Je e-mailadres</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="200" required></p>
-<p><label for="f-org">Je organisatie (mag leeg blijven)</label><input id="f-org" name="organisatie" autocomplete="organization" maxlength="200"></p>
+<p><label for="f-org">Je organisatie</label><input id="f-org" name="organisatie" autocomplete="organization" maxlength="200"></p>
 <p class="ruim"><label for="f-bericht">Welke AI-vraag speelt er? (mag leeg blijven)</label><textarea id="f-bericht" name="message" rows="4" maxlength="5000"></textarea></p>
 <p><label for="f-via">Hoe vond je ons? (mag leeg blijven)</label><select id="f-via" name="gevonden_via"><option value="">Kies een antwoord</option>{via}</select></p>
 <input type="hidden" name="_subject" value="Aanvraag {f["naam"]}">
