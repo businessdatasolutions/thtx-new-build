@@ -1,0 +1,87 @@
+{
+  "gewijzigd": "2026-12-28",
+  "titel": "Privacyverklaring van THTX",
+  "omschrijving": "Welke gegevens THTX van je krijgt, waarvoor we ze gebruiken en wat je rechten zijn.",
+  "kop": "Privacyverklaring",
+  "intro": "Vraag je een training aan, dan krijgen we je gegevens. Hier lees je wat we daarmee doen. We verkopen ze niet en gebruiken ze niet voor reclame.",
+  "delen": [
+    [
+      "Wie is verantwoordelijk?",
+      [
+        "THTX is een naam van Business Data Solutions. Business Data Solutions is verantwoordelijk voor je gegevens. Heb je een vraag, mail dan Witek ten Hove via witek@businessdatasolutions.nl.",
+        "Adres: Maria van Bourgondiestraat 10, 5371 ET Ravenstein. KvK-nummer: 78335779."
+      ]
+    ],
+    [
+      "Welke gegevens krijgen we?",
+      [
+        [
+          "Via het formulier: je naam, je e-mailadres, je organisatie, of je alleen of met een team komt, je bericht en hoe je ons vond.",
+          "Als je ons mailt: je e-mailadres en wat je in je bericht zet.",
+          "Als je de site bezoekt: je IP-adres. Onze webhost bewaart dat voor de beveiliging."
+        ],
+        "We hebben je naam en e-mailadres nodig om je te antwoorden. Zet geen vertrouwelijke informatie in je eerste bericht."
+      ]
+    ],
+    [
+      "Waarvoor gebruiken we ze?",
+      [
+        "We gebruiken je gegevens om je aanvraag te beantwoorden en de training met je te regelen. Dat mag, omdat je ons daar zelf om vraagt en het nodig is voor een overeenkomst (artikel 6 lid 1 onder b van de AVG).",
+        "Je IP-adres wordt verwerkt om de site veilig te houden. Dat is ons gerechtvaardigd belang (artikel 6 lid 1 onder f van de AVG).",
+        "We nemen geen automatische besluiten over je."
+      ]
+    ],
+    [
+      "Wat gebeurt er als je deelneemt?",
+      [
+        "We plannen afspraken met je in Google Agenda. Voor je Gemini-account gebruiken we je naam en e-mailadres. Het account sluit na het terugkomuur."
+      ]
+    ],
+    [
+      "Wie krijgt je gegevens nog meer?",
+      [
+        "We werken met deze diensten:",
+        [
+          "Formspree ontvangt wat je in het formulier invult en stuurt het naar ons door.",
+          "Google verzorgt onze e-mail en agenda, en het Gemini-account van deelnemers.",
+          "GitHub host deze site en legt het IP-adres van bezoekers vast."
+        ],
+        "Deze diensten kunnen je gegevens buiten de Europese Unie verwerken. Formspree gebruikt servers in de Verenigde Staten.",
+        "Google en GitHub zijn aangesloten bij het EU-US Data Privacy Framework. Dat zijn afspraken tussen de EU en de Verenigde Staten over de bescherming van gegevens.",
+        "Formspree belooft in zijn privacybeleid passende bescherming, maar noemt daar geen vaste waarborg bij. Wil je dat je gegevens niet via Formspree lopen, mail ons dan op witek@businessdatasolutions.nl."
+      ]
+    ],
+    [
+      "Hoelang bewaren we ze?",
+      [
+        "Neem je niet deel, dan verwijderen we je aanvraag uiterlijk twaalf maanden na ons laatste contact. Dat doen we in onze mail en bij Formspree. Neem je wel deel, dan bewaren we wat nodig is voor de training en voor de wettelijke bewaarplicht."
+      ]
+    ],
+    [
+      "Gebruikt deze site cookies?",
+      [
+        "Nee. Deze site plaatst geen cookies en meet je bezoek niet. Links naar andere sites hebben hun eigen regels."
+      ]
+    ],
+    [
+      "Wat zijn je rechten?",
+      [
+        "Je mag ons vragen om:",
+        [
+          "je gegevens in te zien",
+          "ze te verbeteren of te verwijderen",
+          "het gebruik ervan te beperken",
+          "ze aan jou of een ander over te dragen"
+        ],
+        "Je mag ook bezwaar maken tegen het gebruik van je gegevens. Mail naar witek@businessdatasolutions.nl. Je krijgt binnen een maand antwoord.",
+        "Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens, via autoriteitpersoonsgegevens.nl."
+      ]
+    ],
+    [
+      "Kan deze verklaring veranderen?",
+      [
+        "Ja. Verandert er iets aan de site of aan de diensten die we gebruiken, dan passen we deze tekst aan. De datum bovenaan verandert dan mee."
+      ]
+    ]
+  ]
+}

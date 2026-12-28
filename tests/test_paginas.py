@@ -1,0 +1,79 @@
+import json, re
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+import bouw
+from thtx.paginas import training
+
+HIER = Path(__file__).parent.parent
+
+
+def klaar(f, btw="onbekend"):
+    f["btw"] = btw
+    for x in f["extras"]:
+        x["klaar"] = True
+    return f
+
+
+@pytest.fixture
+def t():
+    return json.loads((HIER / "tekst/ai-voor-managers.json").read_text())
+
+
+@pytest.fixture
+def gebouwd(f, tmp_path):
+    paden = bouw.bouw(tmp_path, live=False, vandaag=date(2027, 1, 1), f=klaar(f))
+    return tmp_path, paden
+
+
+def test_paden(gebouwd):
+    uit, paden = gebouwd
+    assert paden == ["", "ai-voor-managers/", "privacy/"] and (uit / "404.html").exists()
+
+
+def test_training(gebouwd):
+    h = (gebouwd[0] / "ai-voor-managers/index.html").read_text()
+    assert "<title>AI voor managers: training AI-strategie in 3 dagen</title>" in h
+    assert h.count("<h1") == 1 and "AI voor managers" in re.search(r"<h1.*?</h1>", h, re.S)[0]
+    assert "8,7" in h and "3 deelnemers" not in h
+    assert "Super actueel onderwerp op mijn werk." in h and h.count("Deelnemer, december 2026") == 1
+    assert "€\u00a02.650" in h and "€\u00a015.900" in h
+    assert "Meld je aan voor de eerste training" in h
+    assert '<link rel="canonical" href="https://thtx.nl/ai-voor-managers/">' in h
+
+
+def test_volgorde(gebouwd):
+    h = (gebouwd[0] / "ai-voor-managers/index.html").read_text()
+    assert re.findall(r'<section id="([a-z-]+)"', h) == [
+        "vier-vragen", "prijs", "voor-wie", "lesdagen", "extras", "kijk-mee", "trainer", "ervaringen", "data", "team", "vragen", "aanvraag"]
+
+
+def test_datum_op_de_pagina(f, t):
+    f["startdata"] = [{"dagen": ["2027-06-01", "2027-06-15", "2027-06-29"], "plaats": "Utrecht", "terugkomuur": "2027-09-27", "plekken": None}]
+    h = training(f, t, date(2027, 1, 1))
+    assert all(x in h for x in ("1 juni 2027", "15 juni 2027", "29 juni 2027", "Utrecht"))
+    assert "27 september 2027" not in h  # het terugkomuur is nog niet klaar
+    assert "Meld je aan voor de eerste training" not in h and "plekken" not in h
+    assert "27 september 2027" in training(klaar(f), t, date(2027, 1, 1))
+
+
+def test_extra_die_niet_klaar_is_staat_nergens(f, t):
+    h = training(f, t, date(2027, 1, 1))
+    assert 'id="extras"' not in h
+    assert not [w for w in ("Gemini", "playbook", "terugkomuur", "Terugkomuur", "gesprek vooraf", "Gesprek vooraf") if w in h]
+
+
+def test_live_stopt_bij_open_punten(f, tmp_path):
+    with pytest.raises(SystemExit) as fout:
+        bouw.bouw(tmp_path, live=True, vandaag=date(2027, 1, 1), f=f)
+    assert "btw is onbekend" in str(fout.value) and "Wat als de training niet doorgaat?" in str(fout.value)
+
+
+def test_noindex_alleen_buiten_live(f, gebouwd, tmp_path_factory, monkeypatch):
+    assert 'content="noindex"' in (gebouwd[0] / "index.html").read_text()
+    monkeypatch.setattr(bouw, "open_punten", lambda *_: [])
+    live = tmp_path_factory.mktemp("live")
+    bouw.bouw(live, live=True, vandaag=date(2027, 1, 1), f=klaar(f, "21"))
+    assert "noindex" not in (live / "index.html").read_text()
