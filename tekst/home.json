@@ -9,14 +9,14 @@
   "leergang_status": "Concept. De inhoud van deze leergang staat nog niet vast.",
   "modules": {
     "Basis: werken met AI": "Je leert wat een taalmodel kan en niet kan, en hoe je de uitkomst beoordeelt.",
-    "Kansen kiezen": "Je weegt ideeën op waarde, haalbaarheid, data en risico.",
+    "Strategisch investeren in AI": "Je weegt ideeën op waarde, haalbaarheid en risico, en kiest waar je in investeert.",
     "Businesscase en waarde meten": "Je raamt kosten en opbrengst en kiest wat je gaat meten.",
     "Strategie en roadmap": "Je verbindt AI met je doelen en legt de volgorde vast.",
     "Van pilot naar dagelijks gebruik": "Je beslist wanneer je stopt of doorgaat, en wie het beheer overneemt.",
     "Gewoonten en weerstand": "Je oefent het gesprek met collega’s die twijfelen.",
-    "Ambassadeurs en gebruik meten": "Je zoekt collega’s die vooroplopen en volgt hoe je team AI gebruikt.",
+    "AI-maturity en adoptie meten": "Je bepaalt hoe ver je organisatie is met AI en volgt hoe je team het gebruikt.",
     "Leren ontwerpen met AI": "Je maakt een korte training voor je eigen team.",
-    "Een proces herontwerpen": "Je bepaalt wat de medewerker doet, wat AI doet en waar een mens beslist.",
+    "Agentic workflows inrichten en beheren": "Je bepaalt wat AI doet, waar een mens beslist en wie de workflow beheert.",
     "Bouwen met agents": "Je bouwt een oplossing voor één taak en controleert wat de agent doet.",
     "AI testen en bewaken": "Je maakt testvragen en spoort fouten en vooroordelen op.",
     "Regels en risico’s": "Je vertaalt de AI Act en de privacyregels naar je eigen werk.",
@@ -33,7 +33,7 @@
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
       "modules": [
         "Basis: werken met AI",
-        "Kansen kiezen",
+        "Strategisch investeren in AI",
         "Businesscase en waarde meten",
         "Strategie en roadmap",
         "Van pilot naar dagelijks gebruik",
@@ -49,9 +49,9 @@
       "resultaat": "Een aanpak die je in één team hebt getest.",
       "modules": [
         "Basis: werken met AI",
-        "Kansen kiezen",
+        "Strategisch investeren in AI",
         "Gewoonten en weerstand",
-        "Ambassadeurs en gebruik meten",
+        "AI-maturity en adoptie meten",
         "Leren ontwerpen met AI",
         "Je resultaat presenteren"
       ]
@@ -65,7 +65,7 @@
       "resultaat": "Een kader met rollen, risico’s en toetsing.",
       "modules": [
         "Basis: werken met AI",
-        "Kansen kiezen",
+        "Strategisch investeren in AI",
         "AI testen en bewaken",
         "Regels en risico’s",
         "Rollen en toetsing inrichten",
@@ -81,8 +81,8 @@
       "resultaat": "Een werkende agent of workflow.",
       "modules": [
         "Basis: werken met AI",
-        "Kansen kiezen",
-        "Een proces herontwerpen",
+        "Strategisch investeren in AI",
+        "Agentic workflows inrichten en beheren",
         "Bouwen met agents",
         "AI testen en bewaken",
         "Je resultaat presenteren"
