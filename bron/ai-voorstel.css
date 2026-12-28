@@ -37,7 +37,7 @@ details{margin-top:24px}.vb-in{padding:4px 18px 16px;background:var(--bg-cream)}
 /* Startpagina: van voorstel naar blad. Links wat er nu ligt, midden de stappen, rechts wat je straks hebt. */
 #start{padding-block:0}#start h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;letter-spacing:-.035em;max-width:none}#start h1:focus{outline:0}
 #start p{margin:0}#start ul,#start ol{list-style:none;margin:0;padding:0}#start li{margin:0;max-width:none;text-wrap:balance}
-.begin-kop{padding-block:28px 36px}.begin-kop .kolom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:end}.begin-kop h1{grid-column:1/-1}
+.begin-kop{padding-block:28px 36px}.begin-kop .kolom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:end}#start .bij{grid-column:1/-1;margin-bottom:-10px;max-width:none}.begin-kop h1{grid-column:1/-1}
 #start .kern{font-size:1.375rem;line-height:1.35}#start .kern+p{margin-top:10px;max-width:40em}.actie button{font-size:1.125rem;padding:14px 26px}#start .actie .stil{margin-top:10px}
 .van{background:var(--supporting);padding-block:40px}.van .breed{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr);gap:0 44px;align-items:start}
 .papier{background:var(--bg-page);padding:22px 24px}.papier p{line-height:1.42}.papier h3{font-size:1.0625rem}.van h2{font-size:1.375rem;margin-bottom:12px}#start .offerte p{font-size:1.25rem;line-height:1.35}#start .offerte .stil{font-size:1.0625rem;margin-top:14px}

@@ -9,7 +9,7 @@ MATERIAAL = Path.home() / "Projects/aiso/materiaal"
 BEELD = Path(__file__).parent.parent / "bron/beeld"
 ONTWERP = """<body style="margin:0;background:#f9f8f4;color:#1a1a1a;font:32px/1.4 -apple-system,sans-serif;padding:80px;box-sizing:border-box;width:1200px;height:630px">
 <div style="display:flex;gap:18px;align-items:center;font-size:40px;font-weight:700"><span style="width:62px">%s</span>THTX</div>
-<h1 style="font-size:76px;line-height:1.08;letter-spacing:-.025em;margin:70px 0 28px">AI voor managers</h1>In drie dagen een AI-strategie voor je eigen organisatie</body>"""
+<h1 style="font-size:76px;line-height:1.08;letter-spacing:-.025em;margin:70px 0 28px">De AI-regisseur</h1>In drie dagen een AI-strategie voor je eigen organisatie</body>"""
 
 
 def bewaar(png: bytes, naam: str) -> None:

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 HIER = Path(__file__).parent.parent
 UIT = (HIER / (sys.argv[1] if len(sys.argv) > 1 else "uit")).resolve()
 CHECK = HIER / "_check"
-PAGINAS = {"home": "index.html", "training": "ai-voor-managers/index.html", "privacy": "privacy/index.html", "404": "404.html"}
+PAGINAS = {"home": "index.html", "training": "ai-regisseur/index.html", "privacy": "privacy/index.html", "404": "404.html"}
 STANDEN = [(1280, True), (768, True), (390, True), (320, True), (390, False)]
 
 

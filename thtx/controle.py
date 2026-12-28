@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 from thtx.schema import ADRES
 
-TRAINING, NAAM = "ai-voor-managers/index.html", "AI voor managers"
+TRAINING, NAAM = "ai-regisseur/index.html", "De AI-regisseur"
 STIJLBOEK = Path.home() / "Projects/brand-project/stylebook/shared.css"
 VERBODEN = [("BDS", r"\bBDS\b"), ("10X", r"\b10x\b"), ("gratis", r"\bgratis\b"), ("Schouten", "schouten"), ("Springest", "springest"), ("[[", r"\[\[")]
 
@@ -90,7 +90,7 @@ def _pagina(pad: str, bron: str, p: Pagina, live: bool) -> list[str]:
                 meld(f"antwoord langer dan 60 woorden: {vraag}")
             if NAAM not in antwoord:
                 meld(f"antwoord noemt {NAAM} niet: {vraag}")
-    elif not any(link.split("#")[0].endswith("ai-voor-managers/") for link in p.links):
+    elif not any(link.split("#")[0].endswith("ai-regisseur/") for link in p.links):
         meld("geen link naar de training")
     if pad != "404.html":
         if p.canonical != ADRES + pad.removesuffix("index.html"):

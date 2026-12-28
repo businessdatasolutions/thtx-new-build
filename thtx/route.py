@@ -1,4 +1,4 @@
-"""De route door de training: één lijst met stappen voor de lezer, voor AI-agents en voor schema.org."""
+"""De route door de leergang: één lijst met stappen voor de lezer, voor AI-agents en voor schema.org."""
 from datetime import date
 
 from thtx.feiten import extras, komende, prijsregel
@@ -8,6 +8,15 @@ def stappen(f: dict, t: dict) -> list[dict]:
     """Een stap die bij een extra hoort, telt pas mee als die extra klaar is."""
     klaar = {x["id"] for x in extras(f)}
     return [s for s in t["route"]["stappen"] if s.get("extra") is None or s["extra"] in klaar]
+
+
+def met_modules(t: dict, home: dict) -> dict:
+    """Zet de naam en de zin van elke module uit home in de route, zodat beide pagina's hetzelfde programma tonen."""
+    namen = next(c["modules"] for c in home["collegas"] if c["leergang"] == t["leergang"])
+    if [s["module"] for s in t["route"]["stappen"] if "module" in s] != namen:
+        raise SystemExit(f"{t['leergang']}: de modules zijn niet gelijk aan die op home")
+    route = [s | {"naam": s["module"], "doen": f"{home['modules'][s['module']]} {s['doen']}".strip()} if "module" in s else s for s in t["route"]["stappen"]]
+    return t | {"route": t["route"] | {"stappen": route}}
 
 
 def _planning(f: dict, ids: set[str], vandaag: date) -> str:

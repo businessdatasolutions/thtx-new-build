@@ -12,14 +12,14 @@ import bouw
 sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
 pytestmark = pytest.mark.browser
 
-FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
+FEITEN = Path(__file__).parent.parent / "gegevens/ai-regisseur.json"
 
 
 @pytest.fixture(scope="module")
 def adres(tmp_path_factory):
     uit = tmp_path_factory.mktemp("uit")
     bouw.bouw(uit, live=False, vandaag=date(2027, 1, 1), f=json.loads(FEITEN.read_text()))
-    return (uit / "ai-voor-managers/index.html").as_uri()
+    return (uit / "ai-regisseur/index.html").as_uri()
 
 
 @pytest.fixture(scope="module")
@@ -70,7 +70,7 @@ def test_alleen(open_pagina):
     g.click("form button")
     g.wait_for_selector(".dank:not([hidden])")
     assert g.evaluate("document.activeElement.className") == "dank"
-    assert veld(verzoeken[0], "wie") == "alleen" and veld(verzoeken[0], "_subject") == "Aanvraag AI voor managers"
+    assert veld(verzoeken[0], "wie") == "alleen" and veld(verzoeken[0], "_subject") == "Aanvraag De AI-regisseur"
 
 
 def test_team(open_pagina):
@@ -136,7 +136,7 @@ def test_dubbelklik(open_pagina):
 
 def test_fotos_op_home_bedekken_geen_tekst(browser, adres):
     g = browser.new_page()
-    g.goto(adres.replace("ai-voor-managers/index.html", "index.html"))
+    g.goto(adres.replace("ai-regisseur/index.html", "index.html"))
     for breed in (320, 390, 768, 940, 941, 1280, 1920):
         g.set_viewport_size({"width": breed, "height": 800})
         assert g.evaluate("""() => {
@@ -153,7 +153,7 @@ def test_fotos_op_home_bedekken_geen_tekst(browser, adres):
 def test_vraag_scrolt_naar_leergang_en_knop_blijft_zichtbaar(browser, adres, breed, hoog):
     c = browser.new_context(java_script_enabled=False, viewport={"width": breed, "height": hoog}, reduced_motion="reduce")
     g = c.new_page()
-    g.goto(adres.replace("ai-voor-managers/index.html", "index.html"))
+    g.goto(adres.replace("ai-regisseur/index.html", "index.html"))
     balk = g.locator(".ingang .balk")
 
     def in_beeld(vak):

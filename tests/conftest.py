@@ -9,7 +9,7 @@ HIER = Path(__file__).parent.parent
 @pytest.fixture
 def f():
     """De echte feiten, met een vaste stand: geen startdatum en geen extra klaar."""
-    feiten = json.loads((HIER / "gegevens/ai-voor-managers.json").read_text())
+    feiten = json.loads((HIER / "gegevens/ai-regisseur.json").read_text())
     feiten["startdata"] = []
     feiten["btw"] = "onbekend"
     for x in feiten["extras"]:

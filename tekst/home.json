@@ -33,8 +33,8 @@
       "voor": "Jijzelf of iemand uit je team, zoals een programmaleider.",
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
       "links": [
-        ["ai-voor-managers/", "Bekijk de training AI voor managers"],
-        ["ai-voorstel-beoordelen/", "Ligt er een AI-voorstel op tafel? Werk het hier uit"]
+        ["ai-regisseur/", "Bekijk de leergang", "Het hele programma, de prijs en hoe je je aanmeldt"],
+        ["ai-voorstel-beoordelen/", "Probeer het playbook", "Eén hoofdstuk: beoordeel een AI-voorstel in zes stappen"]
       ],
       "modules": [
         "Basis: werken met AI",

@@ -6,6 +6,7 @@ import pytest
 
 import bouw
 from thtx.paginas import training
+from thtx.route import met_modules
 
 HIER = Path(__file__).parent.parent
 
@@ -19,7 +20,7 @@ def klaar(f, btw="onbekend"):
 
 @pytest.fixture
 def t():
-    return json.loads((HIER / "tekst/ai-voor-managers.json").read_text())
+    return met_modules(json.loads((HIER / "tekst/ai-regisseur.json").read_text()), json.loads((HIER / "tekst/home.json").read_text()))
 
 
 @pytest.fixture
@@ -30,25 +31,25 @@ def gebouwd(f, tmp_path):
 
 def test_paden(gebouwd):
     uit, paden = gebouwd
-    assert paden == ["", "ai-voor-managers/", "ai-voorstel-beoordelen/", "privacy/"] and (uit / "404.html").exists()
+    assert paden == ["", "ai-regisseur/", "ai-voorstel-beoordelen/", "privacy/"] and (uit / "404.html").exists()
 
 
 def test_training(gebouwd):
-    h = (gebouwd[0] / "ai-voor-managers/index.html").read_text()
-    assert "<title>AI voor managers: training AI-strategie in 3 dagen</title>" in h
-    assert h.count("<h1") == 1 and "AI voor managers" in re.search(r"<h1.*?</h1>", h, re.S)[0]
+    h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
+    assert "<title>De AI-regisseur: leergang AI-strategie in 3 dagen</title>" in h
+    assert h.count("<h1") == 1 and "De AI-regisseur" in re.search(r"<h1.*?</h1>", h, re.S)[0]
     assert "8,7" in h and "3 deelnemers" not in h
     assert "Super actueel onderwerp op mijn werk." in h and h.count("Deelnemer, december 2026") == 1
     assert "€\u00a02.650" in h
-    for pad in ("ai-voor-managers/index.html", "ai-voor-managers/programma.md"):
+    for pad in ("ai-regisseur/index.html", "ai-regisseur/programma.md"):
         tekst = (gebouwd[0] / pad).read_text()
         assert "anaf €\u00a01.995 per persoon" in tekst and "15.900" not in tekst, pad
-    assert "Meld je aan voor de eerste training" in h
-    assert '<link rel="canonical" href="https://thtx.nl/ai-voor-managers/">' in h
+    assert "Meld je aan voor de eerste leergang" in h
+    assert '<link rel="canonical" href="https://thtx.nl/ai-regisseur/">' in h
 
 
 def test_volgorde(gebouwd):
-    h = (gebouwd[0] / "ai-voor-managers/index.html").read_text()
+    h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
     assert re.findall(r'<section id="([a-z-]+)"', h) == [
         "vier-vragen", "prijs", "voor-wie", "lesdagen", "extras", "kijk-mee", "trainer", "ervaringen", "data", "team", "vragen", "aanvraag"]
 
@@ -58,20 +59,21 @@ def test_datum_op_de_pagina(f, t):
     h = training(f, t, date(2027, 1, 1))
     assert all(x in h for x in ("1 juni 2027", "15 juni 2027", "29 juni 2027", "Utrecht"))
     assert "27 september 2027" not in h  # het terugkomuur is nog niet klaar
-    assert "Meld je aan voor de eerste training" not in h and "plekken" not in h
+    assert "Meld je aan voor de eerste leergang" not in h and "plekken" not in h
     assert "27 september 2027" in training(klaar(f), t, date(2027, 1, 1))
 
 
 def test_extra_die_niet_klaar_is_staat_nergens(f, t):
     h = training(f, t, date(2027, 1, 1))
     assert 'id="extras"' not in h
+    h = h.replace(t["kijk_mee"]["link"][1], "")  # dit ene hoofdstuk is wel klaar, en Witek wil dat de link het playbook noemt
     assert not [w for w in ("Gemini", "playbook", "terugkomuur", "Terugkomuur", "gesprek vooraf", "Gesprek vooraf") if w in h]
 
 
 def test_live_stopt_bij_open_punten(f, tmp_path):
     with pytest.raises(SystemExit) as fout:
         bouw.bouw(tmp_path, live=True, vandaag=date(2027, 1, 1), f=f)
-    assert "btw is onbekend" in str(fout.value) and "Wat als de training niet doorgaat?" in str(fout.value)
+    assert "btw is onbekend" in str(fout.value) and "Wat als de leergang niet doorgaat?" in str(fout.value)
 
 
 def test_live_stopt_zolang_de_leergangen_een_concept_zijn(f, tmp_path, monkeypatch):
@@ -97,7 +99,7 @@ def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
     for (anker, vraag), naam in zip(vragen, ("regisseur", "aanjager", "kadermaker", "procesbouwer"), strict=True):
         blok = ingang.split(f'<section id="{anker}"')[1].split("</section>")[0]
         assert f">{vraag}</h2>" in blok and f"De AI-{naam}</h3>" in blok and "Concept." in blok and "Jijzelf of iemand uit je team" in blok and "<p>" not in blok.split("<h3>")[0]  # geen makkelijk antwoord op de vraag
-        assert ('href="ai-voor-managers/"' in blok) == (naam == "regisseur")  # alleen deze leergang bestaat al, als AI voor managers
+        assert ('href="ai-regisseur/"' in blok) == (naam == "regisseur")  # alleen deze leergang bestaat al
         assert ('href="ai-voorstel-beoordelen/"' in blok) == (naam == "regisseur")
         assert blok.count("<li><h4>") == 6 and "€" not in blok  # zes modules, nog geen prijs
     assert ingang.index('class="breed rij"') < ingang.index('class="knop"') < ingang.index("<section")  # de knop staat onder de personen
@@ -106,7 +108,7 @@ def test_home_leidt_van_vier_vragen_naar_vier_leergangen(gebouwd):
 
 def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
     uit, _ = gebouwd
-    for pad in ("index.html", "ai-voor-managers/index.html", "ai-voorstel-beoordelen/index.html", "privacy/index.html", "404.html"):
+    for pad in ("index.html", "ai-regisseur/index.html", "ai-voorstel-beoordelen/index.html", "privacy/index.html", "404.html"):
         kop = (uit / pad).read_text().split('<header class="kop">')[1].split("</header>")[0]
         assert re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", kop)).strip().startswith("THTX door Business Data Solutions Training Business Excellence")
         assert '<p class="belofte" lang="en">' in kop
@@ -143,7 +145,38 @@ def test_home_toont_bewijs_en_voorlopig_geen_losse_training(gebouwd):
 
 def test_training_toont_foto_bij_voor_wie(gebouwd):
     uit, _ = gebouwd
-    h = (uit / "ai-voor-managers/index.html").read_text()
+    h = (uit / "ai-regisseur/index.html").read_text()
     blok = h.split('<section id="voor-wie"')[1].split("</section>")[0]
     assert '<img src="../beeld/blazer-taupe.webp" width="900" height="1200" alt="" loading="lazy">' in blok
     assert h.count("blazer-taupe") == 1 and (uit / "beeld/blazer-taupe.webp").exists()
+
+
+def test_leergang_heeft_hetzelfde_programma_als_op_home(gebouwd):
+    uit, _ = gebouwd
+    home, leergang = ((uit / p).read_text() for p in ("index.html", "ai-regisseur/index.html"))
+    blok = home.split('<section id="waar-beginnen"')[1].split("</section>")[0]
+    op_home = [(d, m, z) for d, dag in enumerate(blok.split('<p class="dagkop">')[1:], 1) for m, z in re.findall(r"<h4>(.*?)</h4><p>(.*?)</p>", dag)]
+    route = re.findall(r'<li><p class="stil">Dag (\d), (?:ochtend|middag)</p><div><h3>(.*?)</h3><p>(.*?)</p>', leergang)
+    assert len(op_home) == 6 and [(int(d), m) for d, m, _ in route] == [(d, m) for d, m, _ in op_home]
+    assert all(lang.startswith(kort) for (_, _, lang), (_, _, kort) in zip(route, op_home))
+
+
+def test_andere_modules_dan_op_home_stopt_de_bouw(t):
+    home = json.loads((HIER / "tekst/home.json").read_text())
+    home["collegas"][0]["modules"].reverse()
+    with pytest.raises(SystemExit, match="niet gelijk aan die op home"):
+        met_modules(t, home)
+
+
+def test_oude_naam_staat_nergens(gebouwd):
+    for b in [*gebouwd[0].rglob("*.html"), *gebouwd[0].rglob("*.md")]:
+        assert "AI voor managers" not in b.read_text(), b
+
+
+def test_grote_links_noemen_leergang_en_playbook(gebouwd):
+    uit, _ = gebouwd
+    home, leergang = ((uit / p).read_text() for p in ("index.html", "ai-regisseur/index.html"))
+    assert re.findall(r'<li><a href="([^"]+)"><b>(.*?)</b>', home) == [("ai-regisseur/", "Bekijk de leergang"), ("ai-voorstel-beoordelen/", "Probeer het playbook")]
+    assert home.index('class="rijen"') > home.index("Je resultaat presenteren")  # eerst het programma, dan pas de links
+    assert re.findall(r'<li><a href="([^"]+)"><b>(.*?)</b>', leergang) == [("../ai-voorstel-beoordelen/", "Probeer het playbook")]
+    assert not (uit / "ai-voor-managers").exists()

@@ -14,7 +14,7 @@ def formulier(f: dict, heeft_datum: bool) -> str:
     """De aanvraag. Zonder script stuurt de browser hem gewoon naar Formspree, met script blijft de bezoeker op de pagina."""
     mx = f["team_max"]
     fout = f"Versturen lukte niet. Je tekst staat er nog. Probeer het opnieuw of mail naar {MAIL}."
-    dank = "Bedankt voor je aanvraag. Je krijgt een antwoord per e-mail." + ("" if heeft_datum else " Je hoort als eerste wanneer de training begint.")
+    dank = "Bedankt voor je aanvraag. Je krijgt een antwoord per e-mail." + ("" if heeft_datum else " Je hoort als eerste wanneer de leergang begint.")
     via = "".join(f"<option>{k}</option>" for k in ("Google", "Een AI-assistent", "LinkedIn", "Via iemand", "Anders"))
     return f'''<form class="aanvraag" action="{FORMSPREE}" method="post" aria-labelledby="k-aanvraag" data-max="{mx}" data-fout="{fout}">
 <fieldset><legend>Met wie kom je?</legend><label><input type="radio" name="wie" value="alleen" checked> Ik kom alleen</label><label><input type="radio" name="wie" value="team"> Ik kom met mijn team</label></fieldset>
@@ -48,7 +48,7 @@ def omhulsel(titel: str, omschrijving: str, pad: str, inhoud: str, schema: list[
     script = f'<script src="{w}formulier.js" defer></script>\n' if "<form" in inhoud else ""
     if 'class="hoofdstuk"' in inhoud:
         script = f'<link rel="stylesheet" href="{w}ai-voorstel.css">\n<script src="{w}ai-voorstel.js" defer></script>\n'
-    agent = '<link rel="alternate" type="text/markdown" href="programma.md" title="Het programma voor AI-assistenten">\n' if pad == "ai-voor-managers/" else ""
+    agent = '<link rel="alternate" type="text/markdown" href="programma.md" title="Het programma voor AI-assistenten">\n' if pad == "ai-regisseur/" else ""
     return f"""<!DOCTYPE html>
 <html lang="nl">
 <head>

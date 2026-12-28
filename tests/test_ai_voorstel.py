@@ -10,7 +10,7 @@ import bouw
 sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
 pytestmark = pytest.mark.browser
 
-FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
+FEITEN = Path(__file__).parent.parent / "gegevens/ai-regisseur.json"
 
 
 @pytest.fixture(scope="module")
@@ -62,7 +62,7 @@ def test_van_begin_tot_blad(g):
     g.wait_for_selector("#blad.aan")
     vel = g.inner_text("#vel")
     assert all(w in vel for w in ("Assistent.", "Klanten.", "Te duur.", "Eerst een proef.", "Nog open"))
-    assert g.locator("#blad .verder a").get_attribute("href") == "../ai-voor-managers/"  # het aanbod komt pas na het blad
+    assert g.locator("#blad .verder a").get_attribute("href") == "../ai-regisseur/"  # het aanbod komt pas na het blad
     g.goto(g.adres)
     assert g.inner_text(".begin") == "Ga verder met je blad"
 

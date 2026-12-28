@@ -8,8 +8,8 @@ import pytest
 import bouw
 from thtx.controle import STIJLBOEK, controleer
 
-T = "ai-voor-managers/index.html"
-FEITEN = Path(__file__).parent.parent / "gegevens/ai-voor-managers.json"
+T = "ai-regisseur/index.html"
+FEITEN = Path(__file__).parent.parent / "gegevens/ai-regisseur.json"
 
 
 def feiten():
@@ -54,13 +54,13 @@ def test_goede_livesite(livesite):
     ("privacy/index.html", "Privacyverklaring van THTX</title>", "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>", "dubbele titel"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "", "0 keer <h1>"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "<h1>A</h1><h1>B</h1>", "2 keer <h1>"),
-    (T, "<h1>AI voor managers:", "<h1>AI:", "AI voor managers ontbreekt in <h1>"),
-    (T, "<title>AI voor managers: training AI-strategie", "<title>AI voor managers: training", "AI-strategie ontbreekt in de titel"),
+    (T, "<h1>De AI-regisseur:", "<h1>AI:", "De AI-regisseur ontbreekt in <h1>"),
+    (T, "<title>De AI-regisseur: leergang AI-strategie", "<title>De AI-regisseur: leergang", "AI-strategie ontbreekt in de titel"),
     ("privacy/index.html", 'canonical" href="https://thtx.nl/', 'canonical" href="https://x.github.io/', "canonical"),
     ("privacy/index.html", 'href="../privacy/"', 'href="../bestaat-niet/"', "dode link ../bestaat-niet/"),
     (T, 'href="#aanvraag"', 'href="#weg"', "dood anker #weg"),
-    (T, "Nee. Voor AI voor managers heb", "Nee. Hiervoor heb", "noemt AI voor managers niet"),
-    (T, "Nee. Voor AI", "Nee. " + "woord " * 60 + "Voor AI", "langer dan 60 woorden"),
+    (T, "Nee. Voor De AI-regisseur heb", "Nee. Hiervoor heb", "noemt De AI-regisseur niet"),
+    (T, "Nee. Voor De", "Nee. " + "woord " * 60 + "Voor De", "langer dan 60 woorden"),
     ("site.css", "h1{", "h1{color:#fff;", "kleurcode"),
     ("site.css", "h1{", "@font-face{}h1{", "@font-face"),
     # Het stijlboek staat alleen op de computer van de eigenaar, niet op GitHub.
@@ -83,7 +83,7 @@ def test_fout(site, pad, oud, nieuw, melding):
 
 def test_pagina_zonder_link_naar_de_training(site):
     p = site / "privacy/index.html"
-    p.write_text(p.read_text().replace("../ai-voor-managers/#team", "../").replace("../ai-voor-managers/", "../"))
+    p.write_text(p.read_text().replace("../ai-regisseur/#team", "../").replace("../ai-regisseur/", "../"))
     assert controleer(site, live=False) == ["privacy/index.html: geen link naar de training"]
 
 
@@ -101,7 +101,7 @@ def test_robots_en_sitemap(livesite, tmp_path_factory):
     assert (livesite / "robots.txt").read_text() == "User-agent: *\nAllow: /\n\nSitemap: https://thtx.nl/sitemap.xml\n"
     x = (livesite / "sitemap.xml").read_text()
     assert x.count("<loc>") == x.count("<lastmod>2026-12-28</lastmod>") == 4
-    assert all(f"<loc>https://thtx.nl/{p}</loc>" in x for p in ("", "ai-voor-managers/", "ai-voorstel-beoordelen/", "privacy/"))
+    assert all(f"<loc>https://thtx.nl/{p}</loc>" in x for p in ("", "ai-regisseur/", "ai-voorstel-beoordelen/", "privacy/"))
     proef = tmp_path_factory.mktemp("proef")
     bouw.bouw(proef, live=False, vandaag=date(2027, 1, 1), f=feiten())
     assert not (proef / "sitemap.xml").exists()
