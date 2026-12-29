@@ -90,7 +90,7 @@ def test_niets_loopt_buiten_beeld(g, breed):
         g.goto(f"{g.adres}#{scherm}")
         assert g.evaluate("document.documentElement.scrollWidth") <= breed, scherm
     g.goto(g.adres + "#start")
-    assert g.locator(".begin").bounding_box()["y"] < 700  # de knop staat in het eerste scherm
+    assert g.locator(".begin").bounding_box()["y"] > g.locator(".wan li").last.bounding_box()["y"]  # eerst lezen, dan pas beginnen
     if breed == 1280:
         assert g.locator(".kern").bounding_box()["width"] > 400  # de kop is geen smalle kolom
 
