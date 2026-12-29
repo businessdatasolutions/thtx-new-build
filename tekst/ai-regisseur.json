@@ -59,7 +59,7 @@
   "voor_wie": {
     "kop": "De leergang is voor wie over AI moet beslissen",
     "tekst": [
-      "Je zit in de directie of het MT, of je leidt een afdeling. Je organisatie probeert AI uit, en jij moet kiezen: waar zetten we op in, en waarop niet?",
+      "Je bent betrokken bij het bepalen van de strategie van je organisatie of groep. Jullie proberen AI uit en moeten kiezen: waar zetten we op in, en waarop niet?",
       "Je hoeft niet te weten hoe AI technisch werkt. Je hebt wel ervaring met strategische vraagstukken en je kunt in de leergang over je eigen organisatie praten."
     ]
   },
@@ -231,7 +231,7 @@
     "lijst": [
       {
         "v": "Voor wie is de leergang?",
-        "a": "De AI-regisseur is voor directieleden, MT-leden en leidinggevenden die moeten beslissen over de inzet van AI. Je kunt alleen komen of met je team."
+        "a": "De AI-regisseur is voor iedereen die betrokken is bij de strategie van een organisatie of groep en meebeslist over de inzet van AI. Je kunt alleen komen of met je team."
       },
       {
         "v": "Heb ik technische kennis nodig?",
