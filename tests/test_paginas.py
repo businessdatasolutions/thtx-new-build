@@ -144,7 +144,9 @@ def test_leergang_noemt_geen_functies_bij_voor_wie(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     voor = re.findall(r"<dt>Voor wie</dt><dd>(.*?)</dd>", h)
     assert len(voor) == 4 and all(x.startswith("Jijzelf of iemand uit je team die ") and "zoals een" not in x for x in voor)
-    assert "directie" not in (gebouwd[0] / "ai-regisseur/index.html").read_text()
+    voor, vragen = (gebouwd[0] / "ai-regisseur/index.html").read_text().split('<section id="vragen"')
+    assert "directie" not in voor and "leidinggevende" not in voor
+    assert "AI-training voor managers, leidinggevenden of directie" in vragen  # alleen hier, voor wie op die woorden zoekt
 
 
 def test_leergang_duurt_drie_dagen(gebouwd):
