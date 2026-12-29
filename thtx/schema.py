@@ -31,7 +31,7 @@ def _kruimels(naam: str, url: str) -> dict:
 def _training(f: dict, vandaag: date, route: list[dict]) -> dict:
     cursus = {
         "@type": "Course", "@id": f["url"] + "#training", "name": f["naam"], "url": f["url"], "inLanguage": "nl",
-        "description": "Leergang van 3 lesdagen voor directie, MT en leidinggevenden. Je maakt een AI-strategie voor je eigen organisatie.",
+        "description": "Leergang van 3 lesdagen voor wie meebeslist over AI en strategie. Je maakt een AI-strategie voor je eigen organisatie.",
         "coursePrerequisites": f["voorkennis"], "provider": {"@id": ORG},
         "offers": [_aanbod("Per persoon", f["prijs_persoon"], f["btw"]),
                    _vanaf(f"Team tot en met {f['team_max']} personen", f["prijs_team_vanaf"], f["btw"])],

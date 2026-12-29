@@ -140,6 +140,13 @@ def test_home_heeft_vier_leergangen_en_ervaringen(gebouwd):
     assert "laten bouwen" not in h and h.count("<section") == 5
 
 
+def test_leergang_noemt_geen_functies_bij_voor_wie(gebouwd):
+    h = (gebouwd[0] / "index.html").read_text()
+    voor = re.findall(r"<dt>Voor wie</dt><dd>(.*?)</dd>", h)
+    assert len(voor) == 4 and all(x.startswith("Jijzelf of iemand uit je team die ") and "zoals een" not in x for x in voor)
+    assert "directie" not in (gebouwd[0] / "ai-regisseur/index.html").read_text()
+
+
 def test_leergang_duurt_drie_dagen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     assert h.count("6 modules van één dagdeel, samen 3 dagen.") == 4

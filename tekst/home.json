@@ -30,7 +30,7 @@
       "id": "waar-beginnen",
       "leergang": "De AI-regisseur",
       "vast": true,
-      "voor": "Jijzelf of iemand uit je team, zoals een programmaleider.",
+      "voor": "Jijzelf of iemand uit je team die betrokken is bij de strategie van je organisatie of groep.",
       "resultaat": "Een plan met keuzes, een businesscase en een roadmap.",
       "links": [
         ["ai-regisseur/", "Bekijk de leergang", "Het hele programma, de prijs en hoe je je aanmeldt"],
@@ -50,7 +50,7 @@
       "vraag": "Wie leert ons met AI werken?",
       "id": "leren-werken",
       "leergang": "De AI-aanjager",
-      "voor": "Jijzelf of iemand uit je team, zoals een HR-adviseur of teamleider.",
+      "voor": "Jijzelf of iemand uit je team die collega’s helpt om met AI te werken.",
       "resultaat": "Een aanpak die je in één team hebt getest.",
       "modules": [
         "Basis: werken met AI",
@@ -66,7 +66,7 @@
       "vraag": "Wat mag wel en niet met AI?",
       "id": "wat-mag",
       "leergang": "De AI-kadermaker",
-      "voor": "Jijzelf of iemand uit je team, zoals een privacy officer of kwaliteitsmanager.",
+      "voor": "Jijzelf of iemand uit je team die betrokken is bij afspraken en regels over AI.",
       "resultaat": "Een kader met rollen, risico’s en toetsing.",
       "modules": [
         "Basis: werken met AI",
@@ -82,7 +82,7 @@
       "vraag": "Kan AI dit niet voor ons doen?",
       "id": "werk-laten-doen",
       "leergang": "De AI-procesbouwer",
-      "voor": "Jijzelf of iemand uit je team, zoals een procesverbeteraar of applicatiebeheerder.",
+      "voor": "Jijzelf of iemand uit je team die betrokken is bij het verbeteren van werkprocessen.",
       "resultaat": "Een werkende agent of workflow.",
       "modules": [
         "Basis: werken met AI",
