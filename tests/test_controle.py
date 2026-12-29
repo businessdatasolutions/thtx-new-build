@@ -51,7 +51,7 @@ def test_goede_livesite(livesite):
 @pytest.mark.parametrize("pad, oud, nieuw, melding", [
     ("privacy/index.html", "<title>Privacyverklaring van THTX</title>", "", "geen titel"),
     ("privacy/index.html", '<meta name="description"', '<meta name="x"', "geen omschrijving"),
-    ("privacy/index.html", "Privacyverklaring van THTX</title>", "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>", "dubbele titel"),
+    ("privacy/index.html", "Privacyverklaring van THTX</title>", "THTX: AI-trainingen voor jou en je organisatie</title>", "dubbele titel"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "", "0 keer <h1>"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "<h1>A</h1><h1>B</h1>", "2 keer <h1>"),
     (T, "<h1>De AI-regisseur:", "<h1>AI:", "De AI-regisseur ontbreekt in <h1>"),

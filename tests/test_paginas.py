@@ -132,7 +132,7 @@ def test_kop_heeft_logo_met_streep_en_belofte(gebouwd):
 def test_home_heeft_de_belofte_en_de_knop_alle_trainingen(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     assert h.index("Krijg jij je collega’s mee met AI?</h1>") < h.index('class="zin"')
-    assert '<p class="zin">Krijg grip op AI, maak scherpe keuzes. Trainingen voor directie, MT en leidinggevenden.</p>' in h and '<a class="knop" href="#trainingen">Alle trainingen</a>' in h
+    assert '<p class="zin">Krijg grip op AI, maak scherpe keuzes. Trainingen voor wie in de organisatie met AI aan de slag gaat.</p>' in h and '<a class="knop" href="#trainingen">Alle trainingen</a>' in h
 
 
 def test_home_heeft_vier_leergangen_en_ervaringen(gebouwd):
@@ -160,7 +160,7 @@ def test_home_toont_bewijs_en_voorlopig_geen_losse_training(gebouwd):
     h = (gebouwd[0] / "index.html").read_text()
     bewijs = h.split('<section id="ervaringen"')[1].split("</section>")[0]
     assert 'class="deck"' not in h and 'class="feiten"' not in h and ">Trainingen</h2>" not in h  # komt later bij een leergang
-    assert "THTX: AI-trainingen voor directie, MT en leidinggevenden</title>" in h  # home gaat over het hele aanbod
+    assert "THTX: AI-trainingen voor jou en je organisatie</title>" in h  # home gaat over het hele aanbod
     assert "Deelnemers geven de leergang AI-regisseur een 8,7" in bewijs and "Deelnemer, december 2026" in bewijs and bewijs.count("“") == 1
 
 
