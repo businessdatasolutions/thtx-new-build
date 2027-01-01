@@ -5,7 +5,7 @@
   "omschrijving": "AI-training voor managers en anderen die meebeslissen. In drie lesdagen maak je een AI-strategie voor je eigen organisatie, alleen of met je team.",
   "voor": "Voor wie meebeslist over AI en strategie",
   "kop": "De AI-regisseur: in drie dagen een AI-strategie voor je eigen organisatie",
-  "intro": "Je brengt één strategische AI-vraag mee. Na dag 3 heb je een concept in tien dia's, met een eerste prioriteit die je zelf hebt getest.",
+  "intro": "Je brengt één strategische AI-vraag mee. Na dag 3 heb je een strategisch plan, met een eerste prioriteit die je zelf hebt getest binnen je eigen organisatie.",
   "dia": {
     "kop": "Na dag 3 heb je tien dia's in handen",
     "lijst": [
@@ -239,7 +239,7 @@
       },
       {
         "v": "Wat heb ik na dag 3 in handen?",
-        "a": "Na de leergang De AI-regisseur heb je een concept van je AI-strategie in tien dia's. Daarin staan je doelen, een eerste prioriteit die je hebt getest, en een roadmap voor jaar 1. Je organisatie neemt daarna zelf het besluit."
+        "a": "Na de leergang De AI-regisseur heb je een strategisch plan voor AI, in tien dia's. Daarin staan je doelen, een eerste prioriteit die je hebt getest, en een roadmap voor jaar 1. Je organisatie neemt daarna zelf het besluit."
       },
       {
         "v": "Wat kost het en wat zit erin?",
