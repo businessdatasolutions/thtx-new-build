@@ -55,7 +55,7 @@ def test_goede_livesite(livesite):
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "", "0 keer <h1>"),
     ("privacy/index.html", "<h1>Privacyverklaring</h1>", "<h1>A</h1><h1>B</h1>", "2 keer <h1>"),
     (T, "<h1>De AI-regisseur:", "<h1>AI:", "De AI-regisseur ontbreekt in <h1>"),
-    (T, "<title>De AI-regisseur: leergang AI-strategie", "<title>De AI-regisseur: leergang", "AI-strategie ontbreekt in de titel"),
+    (T, "<title>AI voor managers: leergang AI-strategie", "<title>AI voor managers: leergang", "AI-strategie ontbreekt in de titel"),
     ("privacy/index.html", 'canonical" href="https://thtx.nl/', 'canonical" href="https://x.github.io/', "canonical"),
     ("privacy/index.html", 'href="../privacy/"', 'href="../bestaat-niet/"', "dode link ../bestaat-niet/"),
     (T, 'href="#aanvraag"', 'href="#weg"', "dood anker #weg"),

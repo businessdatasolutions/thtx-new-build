@@ -36,7 +36,7 @@ def test_paden(gebouwd):
 
 def test_training(gebouwd):
     h = (gebouwd[0] / "ai-regisseur/index.html").read_text()
-    assert "<title>De AI-regisseur: leergang AI-strategie in 3 dagen</title>" in h
+    assert "<title>AI voor managers: leergang AI-strategie | De AI-regisseur</title>" in h
     assert h.count("<h1") == 1 and "De AI-regisseur" in re.search(r"<h1.*?</h1>", h, re.S)[0]
     assert "8,7" in h and "3 deelnemers" not in h
     assert "Super actueel onderwerp op mijn werk." in h and h.count("Deelnemer, december 2026") == 1
@@ -206,9 +206,15 @@ def test_andere_modules_dan_op_home_stopt_de_bouw(t):
         met_modules(t, home)
 
 
-def test_oude_naam_staat_nergens(gebouwd):
+def test_oude_naam_staat_alleen_als_zoekterm_in_de_titel(gebouwd):
+    titel = "AI voor managers: leergang AI-strategie | De AI-regisseur"
     for b in [*gebouwd[0].rglob("*.html"), *gebouwd[0].rglob("*.md")]:
-        assert "AI voor managers" not in b.read_text(), b
+        tekst = b.read_text()
+        if b.parent.name == "ai-regisseur" and b.suffix == ".html":
+            for plek in (f"<title>{titel}</title>", f'<meta property="og:title" content="{titel}">'):
+                assert tekst.count(plek) == 1
+                tekst = tekst.replace(plek, "")
+        assert "AI voor managers" not in tekst, b
 
 
 def test_grote_links_noemen_leergang_en_playbook(gebouwd):
